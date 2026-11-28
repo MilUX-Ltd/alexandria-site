@@ -9,6 +9,7 @@
 // checked by hand against a fixed shape. Errors are fixed sentences and never
 // repeat what was sent.
 import { getItem, KINDS, listLibrary, MAX_RESULTS, searchLibrary, ToolError } from './library';
+import pkg from '../package.json';
 import type { Env, Library } from './types';
 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
@@ -36,7 +37,7 @@ export const TOOLS = [
     name: 'list_library',
     title: 'List the library',
     description:
-      'Lists what Alexandria holds, with the id, kind, subject, title and description of each item, and the subjects under each kind. Optionally narrowed to one kind or one subject. Returns no full text.',
+      'Lists what Alexandria holds, with the id, kind, subject, title, description and page link of each item, and the subjects under each kind. Optionally narrowed to one kind or one subject. Returns no full text.',
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -48,7 +49,7 @@ export const TOOLS = [
     name: 'search_library',
     title: 'Search the library',
     description:
-      'Finds items by keyword. Every word must match. Searches titles and descriptions of every item and the text of notes and templates. Returns ids, titles and descriptions, never the full text; fetch an item with get_item.',
+      'Finds items by keyword. Every word must match. Searches titles and descriptions of every item and the text of notes and templates. Returns ids, titles, descriptions and page links, never the full text; fetch an item with get_item.',
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -107,12 +108,12 @@ function runTool(name: string, args: unknown, lib: Library, origin: string): Rec
   if (!isObj(a)) throw new ToolError(INVALID);
   if (name === 'list_library') {
     if (!only(a, ['kind', 'subject']) || !optKind(a.kind) || !(a.subject === undefined || (typeof a.subject === 'string' && a.subject.length <= 80))) throw new ToolError(INVALID);
-    return listLibrary(lib, a as { kind?: string; subject?: string });
+    return listLibrary(lib, a as { kind?: string; subject?: string }, origin);
   }
   if (name === 'search_library') {
     const okLimit = a.limit === undefined || (Number.isInteger(a.limit) && (a.limit as number) >= 1 && (a.limit as number) <= MAX_RESULTS);
     if (!only(a, ['query', 'kind', 'limit']) || typeof a.query !== 'string' || a.query.length < 2 || a.query.length > 200 || !optKind(a.kind) || !okLimit) throw new ToolError(INVALID);
-    return searchLibrary(lib, a as { query: string; kind?: string; limit?: number });
+    return searchLibrary(lib, a as { query: string; kind?: string; limit?: number }, origin);
   }
   if (name === 'get_item') {
     if (!only(a, ['id']) || typeof a.id !== 'string' || !ID.test(a.id)) throw new ToolError(INVALID);
@@ -180,7 +181,7 @@ export async function handleMcp(request: Request, env: Env): Promise<Response> {
       return ok({
         protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'alexandria', title: 'Alexandria, the MilUX library', version: '0.1.0' },
+        serverInfo: { name: 'alexandria', title: 'Alexandria, the MilUX library', version: pkg.version },
         instructions: INSTRUCTIONS,
       });
     }
