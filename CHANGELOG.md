@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (intended 0.1.1)
+## Unreleased (intended 0.2.0: the connector's answers gain fields)
 
 - Build context and records: `CLAUDE.md`, `CONTEXT.md`, `LESSONS.md`, `LESSONS-INDEX.md`, `docs/adr/`, `.nvmrc` and `CODEOWNERS`.
 - ESLint and a type check (`lint`, `typecheck`), with what they found fixed. The site's pages read their data through a typed module; the built pages are unchanged.
@@ -10,6 +10,7 @@
 - The pipeline (`.github/workflows/ci.yml`): public-terms guard, library data at a pinned commit, lint, type check, unit tests, build and browser tests on every pull request and push to `main`; preview and production deploys with a deploy check, when the deploy token is set. Dependabot for packages and actions.
 - The library data is built from the public library repository at the commit in `library.lock.json`, not copied from a local checkout.
 - `check:public` runs the public-terms guard over the repository's own files.
+- Connector: `get_item` returns the item's text from the library's Markdown, with citations written out, instead of text turned back from HTML. `list_library` and `search_library` give each item's page `link`. The server's version comes from `package.json`.
 - Fixed, found by those tests:
   - The connector echoed any string id and treated an object, list, true or null id as a notification; it now refuses any id that is not a plain number or short token.
   - The connector's body limit counted characters, not bytes; it now counts bytes.

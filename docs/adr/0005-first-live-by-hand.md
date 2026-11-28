@@ -19,7 +19,7 @@ The records above describe a site built the same way as Tally: a pipeline that t
 - Unit tests to the level of Tally's connector tests, and Playwright tests with axe at desktop and phone width.
 - A pipeline that gets the library's data file without any local file, tests every pull request, deploys a preview per pull request and production from `main`, and checks headers and the connector after each deploy.
 - Branch protection that requires the pipeline's checks before merge.
-- The connector's gaps against 0003: the item text taken from the library's Markdown rather than turned back from HTML, separate fetch tools for methods and roles, the skills catalogue from the Foothold pack, and the "Book a call" link.
+- The connector's gaps against 0003: the item text taken from the library's Markdown rather than turned back from HTML (done after launch, with a page link on every list and search entry), separate fetch tools for methods and roles, the skills catalogue from the Foothold pack, and the "Book a call" link.
 - Things that need the owner: the custom domain at cutover and removal of `noindex`, the deploy token as a repository secret, a stricter limiter if abuse appears (a Durable Object is a paid Cloudflare product), analytics, the "Book a call" link and its source label, and the accessibility statement.
 
 ## Consequences
