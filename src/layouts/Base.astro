@@ -1,0 +1,49 @@
+---
+// Same frame as the Foothold and Tally sites: top bar with the mark and name,
+// the page, the footer.
+import '../styles/base.css';
+import '../styles/alexandria.css';
+interface Props { title: string; description?: string; stage?: boolean; wide?: boolean }
+const { title, description = "MilUX's library of notes, methods, skills, templates and specialist roles for working in defence with AI agents. Free to read and to use with your AI tool.", stage = false, wide = false } = Astro.props;
+const here = Astro.url.pathname;
+const nav = [['/map/', 'Map'], ['/browse/', 'Library'], ['/connect/', 'Connect']];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Alexandria, home"><img src="/brand/alexandria-mark.svg" alt="" width="30" height="28" /><b>Alexandria</b></a>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          {nav.map(([href, label]) => <li><a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class:list={[{ wide, stage }]}>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-credits">
+        <p>The library's content is free to use under the MIT licence. Some items also contain public sector information licensed under the Open Government Licence v3.0, and say so. The site design is licensed CC BY-NC 4.0. MilUX Ltd.</p>
+        <p>This site sets no cookies and counts no visits.</p>
+      </div>
+      <p class="footer-built">This was built with AI.</p>
+      <ul class="footer-links">
+        <li><a href="https://tally.milux.co.uk/">Tally</a></li>
+        <li><a href="https://foothold.milux.co.uk/">Foothold</a></li>
+        <li><a href="https://milux.co.uk/">MilUX</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

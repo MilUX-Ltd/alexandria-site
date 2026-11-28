@@ -1,0 +1,84 @@
+---
+// One item: what it is, the text, and beside it what it links to and what
+// links to it.
+import Base from '../../layouts/Base.astro';
+import Kind from '../../components/Kind.astro';
+import lib from '../../data/site.json';
+export function getStaticPaths() { return lib.items.map((item) => ({ params: { id: item.id }, props: { item } })); }
+const { item } = Astro.props;
+const byId = Object.fromEntries(lib.items.map((i) => [i.id, i]));
+const USE = {
+  note: 'A note. Read it for the reasoning; your AI tool can quote it and cite it.',
+  skill: 'A skill. Your AI tool follows it step by step when you reach this point in a build.',
+  method: 'A method. Give your AI tool the job and it follows this procedure.',
+  role: 'A role. Ask your AI tool to act as this specialist on a piece of work.',
+  template: 'A template. Fill it in for your own firm; the completed document is yours.',
+};
+const pick = (ids) => ids.map((id) => byId[id]).filter(Boolean);
+const out = pick(item.out);
+const inn = pick(item.in);
+const related = pick(item.related);
+const jobs = lib.routes.filter((r) => r.steps.includes(item.id));
+const peers = lib.items.filter((i) => i.kind === item.kind && i.group === item.group);
+const at = peers.findIndex((i) => i.id === item.id);
+const prev = peers[at - 1], next = peers[at + 1];
+const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
+---
+<Base title={`${item.title} · Alexandria`} description={item.does || item.summary}>
+  <div class="item">
+    <article>
+      <header class="item-hero">
+        <p class="mono kicker">{item.kind} · {item.group}</p>
+        <h1>{item.title}</h1>
+        <p class="lede">{USE[item.kind]}</p>
+      </header>
+      <div class="prose" set:html={item.html} />
+      {item.source && <p class="source"><b>What this rests on.</b> {item.source}</p>}
+      <nav class="pn" aria-label={`More in ${item.group}`}>
+        {prev ? <a href={`/item/${prev.id}/`}><span class="mono">Previous</span>{prev.title}</a> : <span />}
+        {next ? <a class="next" href={`/item/${next.id}/`}><span class="mono">Next</span>{next.title}</a> : <span />}
+      </nav>
+    </article>
+    <aside class="rail" aria-label="About this item and its links">
+      <section class="card about-card">
+        <div class="card-head"><h2>About this item</h2></div>
+        <dl class="about">
+          <div><dt class="mono">Version</dt><dd>{item.version || 'not set'}</dd></div>
+          <div><dt class="mono">Licence</dt><dd>{item.licence}</dd></div>
+          <div><dt class="mono">Reviewed</dt><dd>{item.reviewed ? fmt(item.reviewed) : 'not recorded'}</dd></div>
+          <div><dt class="mono">Review by</dt><dd>{item.reviewBy ? fmt(item.reviewBy) : 'not set'}</dd></div>
+        </dl>
+        {item.timeSensitive && <p class="about-flag">It states facts that change. Check them against the current source.</p>}
+        {overdue && <p class="about-flag">Past its review date. Check before relying on it.</p>}
+        <p class="mono item-id">{item.id} · {item.words.toLocaleString('en-GB')} words</p>
+      </section>
+      {jobs.length > 0 && (
+        <section class="card">
+          <div class="card-head"><h2>Used in</h2></div>
+          <ul class="links">{jobs.map((r) => <li><a href={`/map/?job=${r.id}`}><b>{r.name}</b><span class="mono kind">Step {r.steps.indexOf(item.id) + 1} of {r.steps.length}</span></a></li>)}</ul>
+        </section>
+      )}
+      <section class="card">
+        <div class="card-head"><h2>Links to <span class="mono">{out.length}</span></h2></div>
+        {out.length ? <ul class="links">{out.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${n.kind} · ${n.group}`} /></a></li>)}</ul> : <p class="card-pad none">None.</p>}
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Linked from <span class="mono">{inn.length}</span></h2></div>
+        {inn.length ? <ul class="links">{inn.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${n.kind} · ${n.group}`} /></a></li>)}</ul> : <p class="card-pad none">None.</p>}
+      </section>
+      {item.external.length > 0 && (
+        <section class="card">
+          <div class="card-head"><h2>In Foothold <span class="mono">{item.external.length}</span></h2></div>
+          <ul class="links">{item.external.map((e) => <li><span class="plain"><b>{e.title}</b><span class="mono kind">A note in the Foothold pack</span></span></li>)}</ul>
+        </section>
+      )}
+      {related.length > 0 && (
+        <section class="card">
+          <div class="card-head"><h2>Related</h2></div>
+          <ul class="links">{related.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${n.kind} · ${n.group}`} /></a></li>)}</ul>
+        </section>
+      )}
+    </aside>
+  </div>
+</Base>

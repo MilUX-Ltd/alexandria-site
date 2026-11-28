@@ -1,0 +1,20 @@
+Alexandria site
+
+Copyright (c) 2026 MilUX Ltd
+
+The code and design of this site are licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International Licence (CC BY-NC 4.0).
+You may copy and adapt them for non-commercial purposes, with credit to
+MilUX Ltd. The full licence text is at
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+The library's content (the notes, methods, skills, templates and roles shown
+on the site and returned by the connector) is not part of this repository. It
+lives in the Alexandria library repository and is licensed under the MIT
+licence. Some items also contain public sector information licensed under the
+Open Government Licence v3.0, and say so.
+
+The Alexandria mark and the MilUX name are not licensed for reuse.
+
+The fonts in public/fonts are Manrope and Roboto Mono, under the SIL Open Font
+Licence 1.1 (public/fonts/OFL.txt).

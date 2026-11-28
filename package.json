@@ -1,0 +1,26 @@
+{
+  "name": "alexandria-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Alexandria: the public site and read-only connector for MilUX's library.",
+  "license": "CC-BY-NC-4.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "fetch": "node scripts/fetch-library.mjs",
+    "prepare-data": "node scripts/prepare-data.mjs",
+    "dev": "node scripts/prepare-data.mjs && astro dev --port 4390",
+    "build": "node scripts/prepare-data.mjs && astro build && node scripts/check-public-terms.mjs",
+    "preview": "wrangler dev --local --port 8790",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.165.0"
+  }
+}

@@ -1,0 +1,52 @@
+---
+// The front page, in the same order as Foothold's: what it gives you, the
+// facts, the map beside it, then the jobs step by step.
+import Base from '../layouts/Base.astro';
+import LibraryMap from '../components/LibraryMap.astro';
+import Kind from '../components/Kind.astro';
+import lib from '../data/site.json';
+const { items, counts, routes } = lib;
+const byId = Object.fromEntries(items.map((i) => [i.id, i]));
+const FACTS = [['Notes', counts.note], ['Skills', counts.skill], ['Methods', counts.method], ['Templates', counts.template], ['Roles', counts.role], ['Jobs', routes.length]];
+const VERB = { note: 'Read the note', skill: 'Run the skill', method: 'Run the method', role: 'Ask the role', template: 'Fill in the template' };
+---
+<Base title="Alexandria: the MilUX library" stage>
+  <div class="landing">
+    <div>
+      <p class="mono kicker">Free to use · no sign-up · works with your AI tool</p>
+      <h1 class="display">The MilUX library<span class="stop">.</span></h1>
+      <p class="lede">Alexandria gives you MilUX's notes on delivering with AI agents, the methods and engineering skills we use, and the specialist roles we call on. Read them here, or point your AI tool at them and ask.</p>
+      <p class="actions"><a class="btn btn-primary btn-lg" href="/map/">Explore the map</a> <a class="btn btn-secondary btn-lg" href="/browse/">Browse the library</a></p>
+      <dl class="facts">
+        {FACTS.filter(([, n]) => n > 0).map(([label, n]) => <div><dt class="mono">{label}</dt><dd>{n}</dd></div>)}
+      </dl>
+    </div>
+    <LibraryMap />
+  </div>
+
+  {routes.length > 0 && (
+  <section class="page-section" aria-labelledby="jobs-heading">
+    <h2 id="jobs-heading">Jobs, step by step</h2>
+    <p>Start from the job in front of you. Each step is something to read, run or ask for, in order, with what it does.</p>
+    <div class="routes">
+      {routes.map((r, i) => (
+        <article class="card route" aria-labelledby={`job-${i}`}>
+          <div class="card-head"><h3 id={`job-${i}`}>{r.name}</h3></div>
+          <ol class="route-steps">
+            {r.steps.map((id) => (
+              <li class="route-step">
+                <div>
+                  <Kind kind={byId[id].kind} text={VERB[byId[id].kind]} />
+                  <a class:list={['route-skill', { 'route-note': byId[id].kind === 'note' }]} href={`/item/${id}/`}>{['note', 'method'].includes(byId[id].kind) ? byId[id].title.replace(/^The /, '').replace(/ method$/, '').replace(/^./, (c) => c.toUpperCase()) : id}</a>
+                  <p class="route-does">{byId[id].does}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="route-more"><a href={`/map/?job=${r.id}`} aria-describedby={`job-${i}`}>See it on the map</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+  )}
+</Base>

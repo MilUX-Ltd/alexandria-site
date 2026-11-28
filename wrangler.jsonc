@@ -1,0 +1,26 @@
+// Cloudflare Workers static assets: the Astro build in ./dist, plus one Worker
+// route, /mcp, the read-only connector (worker/mcp.ts). No model, no secrets,
+// no storage. Served at the workers.dev address only: no custom domain and no
+// route is bound here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alexandria-site",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/mcp"]
+  },
+  // A coarse limit per network address on the connector. Approximate, per location.
+  "ratelimits": [
+    { "name": "MCP_RATE_LIMIT", "namespace_id": "1005", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "previews": {
+    "ratelimits": [
+      { "name": "MCP_RATE_LIMIT", "namespace_id": "1006", "simple": { "limit": 30, "period": 60 } }
+    ]
+  }
+}

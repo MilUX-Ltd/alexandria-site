@@ -1,0 +1,98 @@
+---
+// The library as one drawing, laid out at build time. Three columns: notes by
+// subject, the engineering skills in the order they run with the methods under
+// them, and roles by group. Lines join an item to the items it names.
+// Each mark is a link to its page, so the map works without script; the
+// script adds the highlighting and the jobs.
+import lib from '../data/site.json';
+interface Props { jobs?: boolean }
+const { jobs = false } = Astro.props;
+const { items, edges, routes, skillOrder } = lib;
+const W = 1180;
+const pos = {};
+const heads = [];
+// Notes, left
+let y = 54;
+const noteGroups = [...new Set(items.filter((i) => i.kind === 'note').map((i) => i.group))];
+for (const g of noteGroups) {
+  const list = items.filter((i) => i.kind === 'note' && i.group === g);
+  heads.push({ x: 28, y, text: `${g} · ${list.length}`, cls: 'grp-h' });
+  list.forEach((it, n) => { pos[it.id] = { x: 36 + (n % 11) * 27, y: y + 20 + Math.floor(n / 11) * 25 }; });
+  y += 20 + Math.ceil(list.length / 11) * 25 + 22;
+}
+const notesBottom = y;
+// Skills and methods, centre
+const CX = 480;
+const skills = skillOrder.map((id) => items.find((i) => i.id === id)).filter(Boolean);
+skills.forEach((it, n) => { pos[it.id] = { x: CX, y: 74 + n * 40, label: it.title, n: n + 1 }; });
+const methods = items.filter((i) => i.kind === 'method');
+const MY = 74 + skills.length * 40 + 38;
+methods.forEach((it, n) => { pos[it.id] = { x: CX, y: MY + 20 + n * 24, label: it.title.replace(/^The /, '').replace(/ method$/, '').replace(/^./, (c) => c.toUpperCase()) }; });
+// Skills outside the engineering sequence sit under the methods, in a grid.
+const otherSkills = items.filter((i) => i.kind === 'skill' && !skillOrder.includes(i.id));
+const OY = MY + 20 + methods.length * 24 + 30;
+otherSkills.forEach((it, n) => { pos[it.id] = { x: CX + (n % 6) * 30, y: OY + 22 + Math.floor(n / 6) * 30 }; });
+const skillsBottom = OY + (otherSkills.length ? 22 + Math.ceil(otherSkills.length / 6) * 30 : 0);
+// Templates sit under the skills, in a row.
+const templates = items.filter((i) => i.kind === 'template');
+const TY = skillsBottom + 30;
+templates.forEach((it, n) => { pos[it.id] = { x: CX + (n % 6) * 30, y: TY + 22 + Math.floor(n / 6) * 30 }; });
+const centreBottom = templates.length ? TY + 22 + Math.ceil(templates.length / 6) * 30 : skillsBottom;
+// Roles, right
+const RX = 856;
+y = 54;
+const roleGroups = [...new Set(items.filter((i) => i.kind === 'role').map((i) => i.group))];
+for (const g of roleGroups) {
+  const list = items.filter((i) => i.kind === 'role' && i.group === g);
+  heads.push({ x: RX - 8, y, text: `${g} · ${list.length}`, cls: 'grp-h' });
+  list.forEach((it, n) => { pos[it.id] = { x: RX + (n % 12) * 26, y: y + 20 + Math.floor(n / 12) * 25 }; });
+  y += 20 + Math.ceil(list.length / 12) * 25 + 18;
+}
+const H = Math.max(notesBottom, centreBottom, y) + 44;
+const kindOf = Object.fromEntries(items.map((i) => [i.id, i.kind]));
+const path = (a, b) => {
+  const p = pos[a], q = pos[b];
+  const mx = (p.x + q.x) / 2;
+  return `M${p.x} ${p.y} C${mx} ${p.y} ${mx} ${q.y} ${q.x} ${q.y}`;
+};
+const links = edges.filter(([a, b]) => pos[a] && pos[b]).map(([a, b]) => ({ a, b, d: path(a, b), cross: kindOf[a] !== kindOf[b] }));
+const info = Object.fromEntries(items.map((i) => [i.id, { t: i.title, k: i.kind, g: i.group, d: i.does }]));
+---
+<div class="amap-wrap">
+  {jobs && (
+    <div class="map-bar" role="group" aria-label="Show a job on the map">
+      <button class="seg" data-route="" aria-pressed="true">Whole library</button>
+      {routes.map((r) => <button class="seg" data-route={r.id} aria-pressed="false">{r.name}</button>)}
+    </div>
+  )}
+  <svg class="amap" id="amap" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of the library. Each mark opens an item.">
+    <text class="col-h" x="28" y="26">Notes</text>
+    {skills.length > 0 && <text class="col-h" x={CX - 16} y="26">Engineering skills, in order</text>}
+    {methods.length > 0 && <text class="col-h" x={CX - 16} y={MY - 6}>Methods</text>}
+    {otherSkills.length > 0 && <text class="col-h" x={CX - 16} y={OY}>Bridgehead skills</text>}
+    {templates.length > 0 && <text class="col-h" x={CX - 16} y={TY}>Templates</text>}
+    {roleGroups.length > 0 && <text class="col-h" x={RX - 8} y="26">Specialist roles</text>}
+    {heads.map((h) => <text class={h.cls} x={h.x} y={h.y}>{h.text}</text>)}
+    <g class="links">
+      {links.map((l) => <path class:list={['link', { inner: !l.cross }]} d={l.d} data-a={l.a} data-b={l.b} />)}
+    </g>
+    <g id="amap-route"></g>
+    {items.filter((i) => pos[i.id]).map((it) => {
+      const p = pos[it.id];
+      return (
+        <a href={`/item/${it.id}/`} class="node" data-id={it.id} aria-label={`${it.title}, ${it.kind}`}>
+          <title>{it.title}</title>
+          {it.kind === 'note' && <circle class="shape mark-note" cx={p.x} cy={p.y} r="6.5" />}
+          {it.kind === 'role' && <rect class="shape mark-role" x={p.x - 6} y={p.y - 6} width="12" height="12" />}
+          {it.kind === 'skill' && <rect class="shape mark-skill" x={p.x - 7.5} y={p.y - 7.5} width="15" height="15" transform={`rotate(45 ${p.x} ${p.y})`} />}
+          {it.kind === 'method' && <path class="shape mark-method" d={`M${p.x} ${p.y - 9} L${p.x + 9} ${p.y + 7} L${p.x - 9} ${p.y + 7} Z`} />}
+          {it.kind === 'template' && <rect class="shape mark-template" x={p.x - 5} y={p.y - 7} width="10" height="14" />}
+          {p.n && <text class="num" x={p.x - 34} y={p.y + 4}>{String(p.n).padStart(2, '0')}</text>}
+          {p.label && <text class="lbl" x={p.x + 20} y={p.y + 4}>{p.label}</text>}
+        </a>
+      );
+    })}
+  </svg>
+</div>
+<script is:inline type="application/json" id="amap-data" set:html={JSON.stringify({ info, routes }).replace(/</g, '\\u003c')} />
+<script is:inline src="/js/map.js" defer></script>

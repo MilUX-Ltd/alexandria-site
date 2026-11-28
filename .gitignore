@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.wrangler
+# Built from the library's data file at build time. Never committed.
+src/data/library.json
+src/data/site.json
+public/data/
+local/

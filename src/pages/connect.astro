@@ -1,0 +1,36 @@
+---
+// How to use the library from an AI tool: the connector's address and what it does.
+import Base from '../layouts/Base.astro';
+import lib from '../data/site.json';
+---
+<Base title="Use with your AI tool · Alexandria" description="Add the Alexandria connector to an AI tool that supports MCP. It is read-only, needs no account and runs no model.">
+  <div class="connect">
+    <header class="page-hero">
+      <p class="mono kicker">Connector · read-only · no account</p>
+      <h1>Use with your AI tool<span class="stop">.</span></h1>
+      <p class="lede">Alexandria has a connector for AI tools that support the Model Context Protocol (MCP). Your tool can list the library, search it and fetch one item at a time.</p>
+    </header>
+    <h2>The address</h2>
+    <p>Add a custom connector in your AI tool and give it this site's address followed by:</p>
+    <p><code class="address">/mcp</code></p>
+    <p>It needs no sign-in and no key.</p>
+    <h2>What it does</h2>
+    <dl>
+      <dt><code>list_library</code></dt>
+      <dd>Lists what the library holds, by kind and subject, with a title and a description for each item.</dd>
+      <dt><code>search_library</code></dt>
+      <dd>Finds items by keyword. It returns titles and descriptions, not the full text.</dd>
+      <dt><code>get_item</code></dt>
+      <dd>Fetches one named item in full, with its version, licence, review date and source.</dd>
+    </dl>
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It runs no AI model and writes no answers. Your own tool does the reading.</li>
+      <li>It changes nothing and stores nothing about you or your questions.</li>
+      <li>It has no access to anything outside this library.</li>
+    </ul>
+    <h2>Skills, methods and roles are instructions</h2>
+    <p>A skill, a method or a role is text your AI tool can follow. Read an item before you ask your tool to use it, as you would with any instructions from someone else. Each one is fetched only when it is asked for by name.</p>
+    <p>The library holds {lib.items.length} items. For companies in the sector see <a href="https://tally.milux.co.uk/">Tally</a>, and for how the sector works see <a href="https://foothold.milux.co.uk/">Foothold</a>.</p>
+  </div>
+</Base>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import LibraryMap from '../../components/LibraryMap.astro';
+import Kind from '../../components/Kind.astro';
+---
+<Base title="Map · Alexandria" wide>
+  <h1 class="vh">The library as one map</h1>
+  <div class="map-read">
+    <LibraryMap jobs />
+    <aside class="map-info">
+      <div class="card card-pad" id="map-info" aria-live="polite">
+        <h2>How to read the map</h2>
+        <p>Point at a mark to see what it is and what it links to. Click to open it. Pick a job above the map to see its steps in order.</p>
+      </div>
+      <div class="card key-card">
+        <div class="card-head"><h2>Key</h2></div>
+        <ul class="key">
+          <li><Kind kind="note" /><span><b>Notes</b> say what we have learned, with the reasoning.</span></li>
+          <li><Kind kind="skill" /><span><b>Skills</b> are the engineering steps, numbered in the order they run.</span></li>
+          <li><Kind kind="method" /><span><b>Methods</b> are procedures your AI tool can follow for one job.</span></li>
+          <li><Kind kind="template" /><span><b>Templates</b> are documents to fill in and sign.</span></li>
+          <li><Kind kind="role" /><span><b>Roles</b> are specialists your AI tool can act as.</span></li>
+          <li><span>A line joins an item to an item it names.</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Base>

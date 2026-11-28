@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/base",
+  "compilerOptions": { "strict": true, "types": [] },
+  "include": ["src", "worker", "tests", "scripts"],
+  "exclude": ["dist", "node_modules"]
+}
