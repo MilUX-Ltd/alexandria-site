@@ -5,6 +5,17 @@
 - Build context and records: `CLAUDE.md`, `CONTEXT.md`, `LESSONS.md`, `LESSONS-INDEX.md`, `docs/adr/`, `.nvmrc` and `CODEOWNERS`.
 - ESLint and a type check (`lint`, `typecheck`), with what they found fixed. The site's pages read their data through a typed module; the built pages are unchanged.
 - The agent guard in `.claude/`, with its tests.
+- Unit tests for the connector, the Worker, the data and public-terms scripts, the text conversion and the headers (83 tests), on a synthetic library.
+- Playwright tests with axe at desktop and phone width: every page, the library search and kind filters, a job on the map, an item of each kind, the connect page, the 404 page, keyboard journeys, reduced motion, and every item page at phone width.
+- Fixed, found by those tests:
+  - The connector echoed any string id and treated an object, list, true or null id as a notification; it now refuses any id that is not a plain number or short token.
+  - The connector's body limit counted characters, not bytes; it now counts bytes.
+  - The public-terms check printed the text it caught; it now prints the file, line and kind of term only.
+  - Map: the numbered skills' link names did not contain their visible text (WCAG 2.5.3). The step number is now drawn beside the link, and the name is "number, title, kind".
+  - At 375 px the top bar was 2 px too wide on every page; the name and links are tighter at phone width.
+  - At 375 px item pages could be wider than the screen (a long word or link in the text or in "What this rests on"); the column and the source line now wrap.
+  - Tables and code blocks scrolled inside boxes a keyboard could not reach; they now wrap.
+  - A template's task-list boxes were unlabelled form fields; they are now drawn boxes with a text equivalent.
 
 ## 0.1.0 (28 November 2026)
 

@@ -5,7 +5,7 @@
 //
 // Guards, in order: method; a foreign Origin; JSON only; body size cap; a
 // coarse rate limit keyed on the client's network address; one JSON-RPC
-// message per request (no batches); a known method and tool; arguments
+// message per request (no batches) with a plain id; a known method and tool; arguments
 // checked by hand against a fixed shape. Errors are fixed sentences and never
 // repeat what was sent.
 import { getItem, KINDS, listLibrary, MAX_RESULTS, searchLibrary, ToolError } from './library';
@@ -14,6 +14,8 @@ import type { Env, Library } from './types';
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_BODY_BYTES = 16 * 1024;
 const ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
+/** A JSON-RPC id that is safe to send back: clients use numbers or short tokens. */
+const PLAIN_ID = /^[A-Za-z0-9._:-]{1,64}$/;
 
 const HEADERS = {
   'cache-control': 'no-store',
@@ -153,7 +155,9 @@ export async function handleMcp(request: Request, env: Env): Promise<Response> {
   }
 
   const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES) return rpcError(413, null, -32600, 'Request too large.', cors);
+  // Counted in bytes, not characters, so text in a multi-byte script cannot
+  // carry three or four times the limit.
+  if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return rpcError(413, null, -32600, 'Request too large.', cors);
   let msg: unknown;
   try {
     msg = JSON.parse(raw);
@@ -161,9 +165,12 @@ export async function handleMcp(request: Request, env: Env): Promise<Response> {
     return rpcError(400, null, -32700, 'Not valid JSON.', cors);
   }
   if (!isObj(msg) || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') return rpcError(400, null, -32600, 'Send one JSON-RPC 2.0 message.', cors);
-  const hasId = typeof msg.id === 'string' || typeof msg.id === 'number';
-  // Notifications and client responses carry nothing to answer.
-  if (!hasId) return new Response(null, { status: 202, headers: { ...HEADERS, ...cors } });
+  // A notification has no id and gets no answer. A request's id must be a
+  // plain string or number; anything else is refused, never echoed.
+  if (!('id' in msg)) return new Response(null, { status: 202, headers: { ...HEADERS, ...cors } });
+  if (!((typeof msg.id === 'string' && PLAIN_ID.test(msg.id)) || (typeof msg.id === 'number' && Number.isFinite(msg.id)))) {
+    return rpcError(400, null, -32600, 'Send one JSON-RPC 2.0 message.', cors);
+  }
   const id = msg.id;
   const ok = (result: unknown) => json(200, { jsonrpc: '2.0', id, result }, cors);
 

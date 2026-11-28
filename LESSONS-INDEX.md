@@ -8,3 +8,7 @@
 | 2026-11-28 | Type check | Build the site data before `typecheck` |
 | 2026-11-28 | Site data types | Read site data through `src/lib/site.ts`, not the JSON directly |
 | 2026-11-28 | pnpm build scripts | esbuild and workerd scripts are ignored on purpose |
+| 2026-11-28 | Browser tests | Serve with `wrangler dev --local`; it applies the headers and the 404 page |
+| 2026-11-28 | Map accessibility | Keep decoration out of SVG links; axe runs `<text>` together |
+| 2026-11-28 | Phone width | Library text can widen a page; sweep every item page |
+| 2026-11-28 | Scrolling boxes | Wrap tables and code rather than scrolling inside them |

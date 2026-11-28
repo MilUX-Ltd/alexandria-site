@@ -24,6 +24,11 @@ const peers = lib.items.filter((i) => i.kind === item.kind && i.group === item.g
 const at = peers.findIndex((i) => i.id === item.id);
 const prev = peers[at - 1], next = peers[at + 1];
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+// A task list's boxes are drawn, not form fields: a disabled checkbox with no
+// label fails WCAG 1.3.1 and 4.1.2 (found by the axe sweep of every item page).
+const html = item.html.replace(/<input\b[^>]*type="checkbox"[^>]*>/g, (tag) =>
+  /\bchecked\b/.test(tag) ? '<span class="box ticked" role="img" aria-label="Ticked box"></span>' : '<span class="box" role="img" aria-label="Box to tick"></span>',
+);
 const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
 ---
 <Base title={`${item.title} · Alexandria`} description={item.does || item.summary}>
@@ -34,7 +39,7 @@ const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
         <h1>{item.title}</h1>
         <p class="lede">{USE[item.kind]}</p>
       </header>
-      <div class="prose" set:html={item.html} />
+      <div class="prose" set:html={html} />
       {item.source && <p class="source"><b>What this rests on.</b> {item.source}</p>}
       <nav class="pn" aria-label={`More in ${item.group}`}>
         {prev ? <a href={`/item/${prev.id}/`}><span class="mono">Previous</span>{prev.title}</a> : <span />}
