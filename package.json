@@ -10,7 +10,7 @@
   },
   "packageManager": "pnpm@10.34.5",
   "scripts": {
-    "fetch": "node scripts/fetch-library.mjs",
+    "fetch-library": "node scripts/fetch-library.mjs",
     "prepare-data": "node scripts/prepare-data.mjs",
     "dev": "node scripts/prepare-data.mjs && astro dev --port 4390",
     "build": "node scripts/prepare-data.mjs && astro build && node scripts/check-public-terms.mjs",
@@ -19,7 +19,8 @@
     "typecheck": "astro check",
     "test": "vitest run",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:public": "node scripts/check-public-terms.mjs --source"
   },
   "dependencies": {
     "astro": "7.4.13"

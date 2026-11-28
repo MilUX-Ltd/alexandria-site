@@ -16,6 +16,24 @@ export async function expectNoAxeViolations(page: Page) {
 /** How far the page scrolls sideways; 0 when it fits the window. */
 export const sideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
+/** Fails, naming the elements that stick out, if the page scrolls sideways. */
+export async function expectNoSideScroll(page: Page) {
+  await page.evaluate(() => document.fonts.ready);
+  const found = await page.evaluate(() => {
+    const w = document.documentElement.clientWidth;
+    const over = document.documentElement.scrollWidth - w;
+    if (over <= 0) return { over, window: w, offenders: [] as string[] };
+    const offenders: string[] = [];
+    for (const el of Array.from(document.querySelectorAll('body *'))) {
+      const r = el.getBoundingClientRect();
+      const parent = el.parentElement?.getBoundingClientRect();
+      if (r.width > 0 && r.right > w + 0.5 && !(parent && parent.right > w + 0.5)) offenders.push(`${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''} right ${Math.round(r.right)}, width ${Math.round(r.width)}`);
+    }
+    return { over, window: w, offenders: offenders.slice(0, 5) };
+  });
+  expect(found.over, `scrolls sideways by ${found.over} px in a ${found.window} px window: ${found.offenders.join('; ') || 'no single element found'}`).toBeLessThanOrEqual(0);
+}
+
 /** Collects content security policy reports and script errors from the console. */
 export function watchConsole(page: Page) {
   const problems: string[] = [];
