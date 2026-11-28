@@ -12,10 +12,10 @@ Current version: **0.1.0**, live at a temporary workers.dev address since 28 Nov
 
 - Astro (static output), TypeScript, no framework islands. Browser behaviour is in plain files under `public/js/`, loaded as same-origin scripts because the content security policy allows no inline script.
 - Cloudflare Workers static assets (`wrangler.jsonc`, assets in `./dist`). One Worker route, `/mcp`, the connector (`worker/`). Nothing else runs server-side.
-- Data: built from the data file of the public library repository `MilUX-Ltd/alexandria-library` (`scripts/fetch-library.mjs`, then `scripts/prepare-data.mjs`). This repository never holds or edits library content.
+- Data: built from the public library repository `MilUX-Ltd/alexandria-library` at the commit pinned in `library.lock.json` (`scripts/fetch-library.mjs`, then `scripts/prepare-data.mjs`). Moving the pin is its own pull request (README). This repository never holds or edits library content.
 - Tests: Vitest (connector and scripts), Playwright with axe (pages, accessibility, phone width).
 - Package manager: pnpm through corepack, `corepack pnpm@10.34.5`. One lockfile, `pnpm-lock.yaml`.
-- Locally: `corepack pnpm@10.34.5 install`, `lint`, `typecheck`, `test`, `build`.
+- Locally: `corepack pnpm@10.34.5 install`, `run fetch-library`, `build`, `lint`, `typecheck`, `test`, `test:e2e`, `check:public`. Use `run` for `fetch-library`: `pnpm fetch` is a pnpm command of its own.
 
 ## How to work
 

@@ -1,10 +1,12 @@
 // Run after the build. Fails if anything that must stay out of the public
 // site is found in dist/: review working, internal paths, decision-log ids,
-// or other text the maintainers list privately.
+// or other text the maintainers list privately. With --source it checks the
+// files git tracks instead, for decision-log ids, local paths and the private list.
 //
 // A hit is reported by file, line and what kind of term it is, never by the
 // text that matched, so a failing run in a public CI log does not publish the
 // very thing it caught.
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -52,12 +54,35 @@ export function scan(dir, terms) {
   return hits;
 }
 
+/** The terms that must never appear in this repository's own files either. */
+export const SOURCE_TERMS = PUBLIC_TERMS.filter(([, what]) => /decision-log|local path/.test(what));
+
+/** Every hit in the files git tracks under root, as { file, line, what }. */
+export function scanSource(root, terms) {
+  const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const hits = [];
+  for (const file of files) {
+    if (!/\.(astro|css|html|js|json|jsonc|md|mjs|py|svg|toml|ts|txt|ya?ml)$|^[A-Z]+$|CODEOWNERS|\.nvmrc|\.gitignore$/.test(file)) continue;
+    const text = readFileSync(join(root, file), 'utf8');
+    for (const [rx, what] of terms) {
+      const m = rx.exec(text);
+      if (m) hits.push({ file, line: text.slice(0, m.index).split('\n').length, what });
+    }
+  }
+  return hits;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const hits = scan(join(root, 'dist'), loadTerms(join(root, 'local', 'terms-local.json')));
+  const local = join(root, 'local', 'terms-local.json');
+  const source = process.argv.includes('--source');
+  // --source checks the repository's own files; without it, the built site in dist/.
+  const hits = source
+    ? scanSource(root, [...SOURCE_TERMS, ...loadTerms(local).slice(PUBLIC_TERMS.length)])
+    : scan(join(root, 'dist'), loadTerms(local));
   if (hits.length) {
     console.error(`check-public-terms: ${hits.length} problem(s)\n` + hits.map((h) => `${h.file}:${h.line}: ${h.what}`).join('\n'));
     process.exit(1);
   }
-  console.log('check-public-terms: nothing found');
+  console.log(`check-public-terms: nothing found in ${source ? 'the repository' : 'dist/'}`);
 }

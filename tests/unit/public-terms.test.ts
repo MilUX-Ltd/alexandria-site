@@ -4,7 +4,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { loadTerms, PUBLIC_TERMS, scan } from '../../scripts/check-public-terms.mjs';
+import { execFileSync } from 'node:child_process';
+import { loadTerms, PUBLIC_TERMS, scan, scanSource, SOURCE_TERMS } from '../../scripts/check-public-terms.mjs';
 
 // The caught terms are built from parts so this file does not itself carry
 // the patterns the repository keeps out.
@@ -54,5 +55,15 @@ describe('check-public-terms', () => {
     const target = site({ 'a.html': 'Secret Project', 'b.html': 'secret-project' });
     expect(scan(target, terms).map((h) => h.file).sort()).toEqual(['a.html', 'b.html']);
     expect(loadTerms(join(dir, 'missing.json')).length).toBe(PUBLIC_TERMS.length);
+  });
+
+  it('with --source, checks only the files git tracks, for ids and local paths', () => {
+    const repo = site({ 'docs/a.md': `Decided in ${ID}.`, 'src/b.ts': `const p = '${LOCAL}';`, 'notes.md': 'clean', 'untracked.md': ID });
+    execFileSync('git', ['init', '--quiet'], { cwd: repo });
+    execFileSync('git', ['add', 'docs/a.md', 'src/b.ts', 'notes.md'], { cwd: repo });
+    expect(scanSource(repo, SOURCE_TERMS)).toEqual([
+      { file: 'docs/a.md', line: 1, what: 'a decision-log id' },
+      { file: 'src/b.ts', line: 1, what: 'a local path' },
+    ]);
   });
 });

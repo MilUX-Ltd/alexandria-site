@@ -7,6 +7,9 @@
 - The agent guard in `.claude/`, with its tests.
 - Unit tests for the connector, the Worker, the data and public-terms scripts, the text conversion and the headers (83 tests), on a synthetic library.
 - Playwright tests with axe at desktop and phone width: every page, the library search and kind filters, a job on the map, an item of each kind, the connect page, the 404 page, keyboard journeys, reduced motion, and every item page at phone width.
+- The pipeline (`.github/workflows/ci.yml`): public-terms guard, library data at a pinned commit, lint, type check, unit tests, build and browser tests on every pull request and push to `main`; preview and production deploys with a deploy check, when the deploy token is set. Dependabot for packages and actions.
+- The library data is built from the public library repository at the commit in `library.lock.json`, not copied from a local checkout.
+- `check:public` runs the public-terms guard over the repository's own files.
 - Fixed, found by those tests:
   - The connector echoed any string id and treated an object, list, true or null id as a notification; it now refuses any id that is not a plain number or short token.
   - The connector's body limit counted characters, not bytes; it now counts bytes.

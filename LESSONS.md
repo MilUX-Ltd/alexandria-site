@@ -14,3 +14,5 @@ Read at the start of every session. Add a dated entry when something surprised y
 - axe reads the text of an SVG link's `<text>` children as its visible text, run together with no space, and `aria-hidden` on a `<text>` does not take it out. A label in a link's `aria-label` must contain that text, so a decoration such as a step number is drawn outside the link.
 - At 375 px a single long link in an item (often in "What this rests on") or a code block widens the page. One item of each kind did not show it; the sweep of every item page did. Keep `overflow-wrap` on text that comes from the library.
 - A box that scrolls sideways (`overflow-x: auto` on a table or `pre`) fails axe's `scrollable-region-focusable` at phone width. Wrap the content instead.
+- `pnpm fetch` is pnpm's own command and does not run a script called `fetch`. The script is `fetch-library`, and CI uses `pnpm run` for every script.
+- The library's `built` time changes on every build, so two builds of the same commit differ in that field only. Compare data files without it.

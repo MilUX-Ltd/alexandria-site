@@ -15,3 +15,5 @@ local/
 playwright-report/
 test-results/
 .DS_Store
+# The library, fetched and built at the pinned commit by scripts/fetch-library.mjs.
+.library/

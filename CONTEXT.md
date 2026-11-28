@@ -36,7 +36,7 @@ Item ids appear in addresses, so they are part of this interface. They are set b
 
 ### 2. Data contract
 
-`scripts/fetch-library.mjs` puts the library's data file at `src/data/library.json` (git-ignored). `scripts/prepare-data.mjs` reads it and keeps only these fields; anything else in the file is dropped, so nothing beyond this list can reach the site.
+`scripts/fetch-library.mjs` builds the library's data file from `MilUX-Ltd/alexandria-library` at the commit in `library.lock.json` and puts it at `src/data/library.json` (git-ignored). `scripts/prepare-data.mjs` reads it and keeps only these fields; anything else in the file is dropped, so nothing beyond this list can reach the site.
 
 - Top level: `version`, `built`, `items`, `routes` (`id`, `name`, `steps`), `edges` (pairs of ids), `skillOrder` (ids).
 - Each item: `id`, `kind`, `group`, `title`, `summary`, `does`, `source`, `version`, `reviewed`, `reviewBy`, `timeSensitive`, `licence`, `words`, `html`, `out`, `in`, `related`, `external` (only each entry's `title`), and the item's text (see below).
