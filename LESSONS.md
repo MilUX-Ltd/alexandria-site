@@ -16,3 +16,4 @@ Read at the start of every session. Add a dated entry when something surprised y
 - A box that scrolls sideways (`overflow-x: auto` on a table or `pre`) fails axe's `scrollable-region-focusable` at phone width. Wrap the content instead.
 - `pnpm fetch` is pnpm's own command and does not run a script called `fetch`. The script is `fetch-library`, and CI uses `pnpm run` for every script.
 - The library's `built` time changes on every build, so two builds of the same commit differ in that field only. Compare data files without it.
+- On the Linux CI runner the phone-width tests first failed on every page by 5 px, where they passed on macOS: the page was measured before the web fonts loaded, and Linux's fallback font is wider. The check now waits for `document.fonts.ready` and names the elements that stick out when it fails. A visitor on Linux on a slow connection may still see the 5 px until the fonts arrive.
