@@ -10,12 +10,16 @@ const LIB: Library = {
     { id: 'run-uat', kind: 'skill', group: 'Agentic Engineering', title: 'Run UAT', summary: 'Supports the acceptor.', source: 'MilUX', version: '1.0.0', reviewed: '', reviewBy: '', licence: 'MIT', text: 'Step one: assemble the zebra checklist.' },
   ],
 };
+// A loose view of a JSON-RPC answer, for reading fields in assertions.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Rpc = Record<string, any>;
+
 const env = (over: Partial<Env> = {}): Env => ({ ASSETS: { fetch: async () => new Response(JSON.stringify(LIB)) }, ...over });
 const post = (body: unknown, headers: Record<string, string> = {}) =>
   new Request('https://example.test/mcp', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 const call = async (name: string, args?: unknown, e = env()) => {
   const r = await handleMcp(post({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }), e);
-  return (await r.json()) as { result: { content: Array<{ text: string }>; structuredContent?: Record<string, any>; isError?: boolean } };
+  return (await r.json()) as { result: { content: Array<{ text: string }>; structuredContent?: Rpc; isError?: boolean } };
 };
 
 beforeEach(() => resetLibrary());
@@ -23,7 +27,7 @@ beforeEach(() => resetLibrary());
 describe('the connector', () => {
   it('answers initialize with its name and the tools capability', async () => {
     const r = await handleMcp(post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } }), env());
-    const body = (await r.json()) as any;
+    const body = (await r.json()) as Rpc;
     expect(r.status).toBe(200);
     expect(body.result.protocolVersion).toBe('2025-06-18');
     expect(body.result.serverInfo.name).toBe('alexandria');
@@ -38,8 +42,8 @@ describe('the connector', () => {
 
   it('lists three read-only tools', async () => {
     const r = await handleMcp(post({ jsonrpc: '2.0', id: 2, method: 'tools/list' }), env());
-    const body = (await r.json()) as any;
-    expect(body.result.tools.map((t: any) => t.name)).toEqual(['list_library', 'search_library', 'get_item']);
+    const body = (await r.json()) as Rpc;
+    expect(body.result.tools.map((t: { name: string }) => t.name)).toEqual(['list_library', 'search_library', 'get_item']);
     expect(TOOLS.every((t) => t.annotations.readOnlyHint)).toBe(true);
   });
 
@@ -73,7 +77,7 @@ describe('the connector', () => {
     expect(extra.result.isError).toBe(true);
     expect(JSON.stringify(extra)).not.toContain('echo-me');
     const r = await handleMcp(post({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'delete_everything' } }), env());
-    expect(((await r.json()) as any).error.code).toBe(-32602);
+    expect(((await r.json()) as Rpc).error.code).toBe(-32602);
   });
 
   it('rejects a foreign origin, non-JSON, bad JSON and oversized bodies', async () => {

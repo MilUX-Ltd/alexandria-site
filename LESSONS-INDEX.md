@@ -1,0 +1,10 @@
+# Lessons index
+
+| Date | Topic | Entry |
+|---|---|---|
+| 2026-11-28 | Public repository | Check what may be published before every commit and in every commit message |
+| 2026-11-28 | First deploy | The live site went up by hand; it may not match `main` until the pipeline deploys |
+| 2026-11-28 | Agent guard | The guard must follow `corepack`; this copy does, and the master should |
+| 2026-11-28 | Type check | Build the site data before `typecheck` |
+| 2026-11-28 | Site data types | Read site data through `src/lib/site.ts`, not the JSON directly |
+| 2026-11-28 | pnpm build scripts | esbuild and workerd scripts are ignored on purpose |

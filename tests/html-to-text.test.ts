@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error plain module script
 import { htmlToText } from '../scripts/html-to-text.mjs';
 
 describe('htmlToText', () => {

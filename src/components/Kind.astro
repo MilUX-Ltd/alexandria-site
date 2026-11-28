@@ -1,8 +1,8 @@
 ---
 // The mark and name for a kind of item. The same shapes as the map.
-interface Props { kind: string; text?: string }
+import { KIND_NAME, type Kind } from '../lib/site';
+interface Props { kind: Kind; text?: string }
 const { kind, text } = Astro.props;
-const NAME = { note: 'Note', method: 'Method', skill: 'Skill', role: 'Role', template: 'Template' };
 ---
 <span class="mono kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
   {kind === 'note' && <circle class="mark-note" cx="6" cy="6" r="5" />}
@@ -10,4 +10,4 @@ const NAME = { note: 'Note', method: 'Method', skill: 'Skill', role: 'Role', tem
   {kind === 'skill' && <rect class="mark-skill" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" />}
   {kind === 'method' && <path class="mark-method" d="M6 1 L11 11 L1 11 Z" />}
   {kind === 'template' && <rect class="mark-template" x="2.5" y="1" width="7" height="10" />}
-</svg>{text ?? NAME[kind]}</span>
+</svg>{text ?? KIND_NAME[kind]}</span>

@@ -7,3 +7,11 @@ src/data/library.json
 src/data/site.json
 public/data/
 local/
+# The agent guard's log and the owner's one-session override.
+.claude/hooks/guard.log
+.claude/hooks/UNLOCK
+.claude/settings.local.json
+# Test output.
+playwright-report/
+test-results/
+.DS_Store

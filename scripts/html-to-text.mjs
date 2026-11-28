@@ -18,7 +18,7 @@ function inline(html) {
     .replace(/<code>([\s\S]*?)<\/code>/gi, '`$1`')
     .replace(/<small>([\s\S]*?)<\/small>/gi, '($1)')
     .replace(/<a\b[^>]*data-id="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, '$2 [$1]')
-    .replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (m, href, text) => (/^https?:/.test(href) ? `[${text}](${href})` : text))
+    .replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_m, href, text) => (/^https?:/.test(href) ? `[${text}](${href})` : text))
     .replace(/<\/?[a-z][^>]*>/gi, '');
 }
 

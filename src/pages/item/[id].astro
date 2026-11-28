@@ -3,18 +3,19 @@
 // links to it.
 import Base from '../../layouts/Base.astro';
 import Kind from '../../components/Kind.astro';
-import lib from '../../data/site.json';
+import { lib, type Kind as ItemKind, type SiteItem } from '../../lib/site';
 export function getStaticPaths() { return lib.items.map((item) => ({ params: { id: item.id }, props: { item } })); }
-const { item } = Astro.props;
+interface Props { item: SiteItem }
+const { item } = Astro.props as Props;
 const byId = Object.fromEntries(lib.items.map((i) => [i.id, i]));
-const USE = {
+const USE: Record<ItemKind, string> = {
   note: 'A note. Read it for the reasoning; your AI tool can quote it and cite it.',
   skill: 'A skill. Your AI tool follows it step by step when you reach this point in a build.',
   method: 'A method. Give your AI tool the job and it follows this procedure.',
   role: 'A role. Ask your AI tool to act as this specialist on a piece of work.',
   template: 'A template. Fill it in for your own firm; the completed document is yours.',
 };
-const pick = (ids) => ids.map((id) => byId[id]).filter(Boolean);
+const pick = (ids: string[]) => ids.map((id) => byId[id]).filter(Boolean);
 const out = pick(item.out);
 const inn = pick(item.in);
 const related = pick(item.related);
@@ -22,7 +23,7 @@ const jobs = lib.routes.filter((r) => r.steps.includes(item.id));
 const peers = lib.items.filter((i) => i.kind === item.kind && i.group === item.group);
 const at = peers.findIndex((i) => i.id === item.id);
 const prev = peers[at - 1], next = peers[at + 1];
-const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
 ---
 <Base title={`${item.title} · Alexandria`} description={item.does || item.summary}>

@@ -13,9 +13,15 @@ The library's content is not in this repository. The build reads one data file m
 corepack pnpm@10.34.5 install
 node scripts/fetch-library.mjs      # copies ../alexandria-library/dist/library.json
 corepack pnpm@10.34.5 build         # prepares the data, builds the pages, runs the public-terms check
+corepack pnpm@10.34.5 lint          # ESLint over the code, tests and scripts
+corepack pnpm@10.34.5 typecheck     # astro check (needs the prepared data, so run build or prepare-data first)
 corepack pnpm@10.34.5 test          # unit tests for the connector, the headers and the text conversion
 corepack pnpm@10.34.5 preview       # serves the build with the Worker at http://localhost:8790
 ```
+
+## Working in this repository
+
+Read `CLAUDE.md` first, then `LESSONS-INDEX.md`, `CONTEXT.md` (the glossary and the public interface) and `docs/adr/` (why it is built this way). An agent session here runs under the guard in `.claude/`, which refuses pushes to `main`, merges, tags and deploys by hand; `python3 .claude/hooks/test_guard.py` runs its tests.
 
 `scripts/prepare-data.mjs` carries over only the fields the site uses and writes `src/data/site.json` (pages) and `public/data/connector.json` (connector). `scripts/check-public-terms.mjs` fails the build if working notes, local paths or unpublished item names are found in `dist/`.
 

@@ -143,7 +143,7 @@ export async function handleMcp(request: Request, env: Env): Promise<Response> {
 
   if (env.MCP_RATE_LIMIT) {
     const key = request.headers.get('cf-connecting-ip') || 'unknown';
-    let ok = false;
+    let ok: boolean;
     try {
       ok = (await env.MCP_RATE_LIMIT.limit({ key })).success;
     } catch {

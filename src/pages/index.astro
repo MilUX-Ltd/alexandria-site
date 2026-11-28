@@ -4,11 +4,11 @@
 import Base from '../layouts/Base.astro';
 import LibraryMap from '../components/LibraryMap.astro';
 import Kind from '../components/Kind.astro';
-import lib from '../data/site.json';
+import { lib, type Kind as ItemKind } from '../lib/site';
 const { items, counts, routes } = lib;
 const byId = Object.fromEntries(items.map((i) => [i.id, i]));
-const FACTS = [['Notes', counts.note], ['Skills', counts.skill], ['Methods', counts.method], ['Templates', counts.template], ['Roles', counts.role], ['Jobs', routes.length]];
-const VERB = { note: 'Read the note', skill: 'Run the skill', method: 'Run the method', role: 'Ask the role', template: 'Fill in the template' };
+const FACTS: Array<[string, number]> = [['Notes', counts.note], ['Skills', counts.skill], ['Methods', counts.method], ['Templates', counts.template], ['Roles', counts.role], ['Jobs', routes.length]];
+const VERB: Record<ItemKind, string> = { note: 'Read the note', skill: 'Run the skill', method: 'Run the method', role: 'Ask the role', template: 'Fill in the template' };
 ---
 <Base title="Alexandria: the MilUX library" stage>
   <div class="landing">
