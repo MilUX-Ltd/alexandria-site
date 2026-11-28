@@ -4,13 +4,14 @@
 // them, and roles by group. Lines join an item to the items it names.
 // Each mark is a link to its page, so the map works without script; the
 // script adds the highlighting and the jobs.
-import lib from '../data/site.json';
+import { lib, type Kind } from '../lib/site';
 interface Props { jobs?: boolean }
 const { jobs = false } = Astro.props;
 const { items, edges, routes, skillOrder } = lib;
 const W = 1180;
-const pos = {};
-const heads = [];
+interface Pos { x: number; y: number; label?: string; n?: number }
+const pos: Record<string, Pos> = {};
+const heads: Array<{ x: number; y: number; text: string; cls: string }> = [];
 // Notes, left
 let y = 54;
 const noteGroups = [...new Set(items.filter((i) => i.kind === 'note').map((i) => i.group))];
@@ -23,7 +24,7 @@ for (const g of noteGroups) {
 const notesBottom = y;
 // Skills and methods, centre
 const CX = 480;
-const skills = skillOrder.map((id) => items.find((i) => i.id === id)).filter(Boolean);
+const skills = skillOrder.map((id) => items.find((i) => i.id === id)).filter((i) => i !== undefined);
 skills.forEach((it, n) => { pos[it.id] = { x: CX, y: 74 + n * 40, label: it.title, n: n + 1 }; });
 const methods = items.filter((i) => i.kind === 'method');
 const MY = 74 + skills.length * 40 + 38;
@@ -49,8 +50,8 @@ for (const g of roleGroups) {
   y += 20 + Math.ceil(list.length / 12) * 25 + 18;
 }
 const H = Math.max(notesBottom, centreBottom, y) + 44;
-const kindOf = Object.fromEntries(items.map((i) => [i.id, i.kind]));
-const path = (a, b) => {
+const kindOf: Record<string, Kind> = Object.fromEntries(items.map((i) => [i.id, i.kind]));
+const path = (a: string, b: string) => {
   const p = pos[a], q = pos[b];
   const mx = (p.x + q.x) / 2;
   return `M${p.x} ${p.y} C${mx} ${p.y} ${mx} ${q.y} ${q.x} ${q.y}`;
