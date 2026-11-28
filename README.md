@@ -15,9 +15,12 @@ node scripts/fetch-library.mjs      # copies ../alexandria-library/dist/library.
 corepack pnpm@10.34.5 build         # prepares the data, builds the pages, runs the public-terms check
 corepack pnpm@10.34.5 lint          # ESLint over the code, tests and scripts
 corepack pnpm@10.34.5 typecheck     # astro check (needs the prepared data, so run build or prepare-data first)
-corepack pnpm@10.34.5 test          # unit tests for the connector, the headers and the text conversion
+corepack pnpm@10.34.5 test          # unit tests: the connector, the Worker, the data and terms scripts, the headers
+corepack pnpm@10.34.5 test:e2e      # builds, serves with the Worker, and runs the page, accessibility and phone-width tests
 corepack pnpm@10.34.5 preview       # serves the build with the Worker at http://localhost:8790
 ```
+
+The browser tests need Chromium for Playwright (`corepack pnpm@10.34.5 exec playwright install chromium`). They run every page at 1280 px and at 375 px with axe at WCAG 2.2 AA, and every item page at 375 px. Unit tests use the synthetic library in `tests/fixtures/library.json`; browser tests use the real library data, so they need the data file in place first.
 
 ## Working in this repository
 
