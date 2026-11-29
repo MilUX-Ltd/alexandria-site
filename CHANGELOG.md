@@ -2,6 +2,9 @@
 
 ## Unreleased (intended 0.2.0: the connector's answers gain fields)
 
+- Wording brought into line with Tally, the reference for the MilUX resources: "AI assistant" where the pages said "AI tool", "no account" where the front page said "no sign-up", and browser titles as the page name, a colon and "Alexandria". The front page's line above the title is "Open library · free to use · no account" and its headline is "Use MilUX's methods for defence work." The connect page is headed "Use Alexandria in your AI assistant."
+- A new About page (`/about/`), in the top bar: how Alexandria fits with Tally, Foothold and synoia, with a link to the page on milux.co.uk that explains the four, and how Alexandria was built.
+- Footer: "Built by MilUX using AI-assisted engineering. How Alexandria is built." replaces "This was built with AI.", and the links row is "Also from MilUX: Tally · Foothold · synoia". The connect page's closing line also points to synoia.
 - The connect page now shows the connector's full address, https://alexandria.milux.co.uk/mcp, where it used to say to add `/mcp` to the site's address.
 - The site moves to alexandria.milux.co.uk: the custom domain is bound, `noindex` is removed, `robots.txt` allows everything, and each page carries a canonical link. The pipeline checks the custom domain after each production deploy.
 - Pipeline, two faults found when the domain moved: a deploy that wrangler reports as only partly done now fails the job (`scripts/deploy-guard.mjs log`, and the deploy steps no longer hide wrangler's exit status behind `tee`); and the custom-domain check now waits until the domain serves the same front page as the deployment just made, and fails if it never does (`scripts/deploy-guard.mjs same`).

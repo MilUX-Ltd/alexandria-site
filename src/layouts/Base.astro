@@ -4,9 +4,11 @@
 import '../styles/base.css';
 import '../styles/alexandria.css';
 interface Props { title: string; description?: string; stage?: boolean; wide?: boolean }
-const { title, description = "MilUX's library of notes, methods, skills, templates and specialist roles for working in defence with AI agents. Free to read and to use with your AI tool.", stage = false, wide = false } = Astro.props;
+const { title, description = "MilUX's library of notes, methods, skills, templates and specialist roles for working in defence with AI agents. Free to read and to use with your AI assistant.", stage = false, wide = false } = Astro.props;
 const here = Astro.url.pathname;
-const nav = [['/map/', 'Map'], ['/browse/', 'Library'], ['/connect/', 'Connect']];
+const nav = [['/map/', 'Map'], ['/browse/', 'Library'], ['/connect/', 'Connect'], ['/about/', 'About']];
+// The other MilUX resources, each on its own site.
+const family = [['https://tally.milux.co.uk/', 'Tally'], ['https://foothold.milux.co.uk/', 'Foothold'], ['https://www.synoia.app/', 'synoia']];
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -38,12 +40,8 @@ const nav = [['/map/', 'Map'], ['/browse/', 'Library'], ['/connect/', 'Connect']
         <p>The library's content is free to use under the MIT licence. Some items also contain public sector information licensed under the Open Government Licence v3.0, and say so. The site design is licensed CC BY-NC 4.0. MilUX Ltd.</p>
         <p>This site sets no cookies and counts no visits.</p>
       </div>
-      <p class="footer-built">This was built with AI.</p>
-      <ul class="footer-links">
-        <li><a href="https://tally.milux.co.uk/">Tally</a></li>
-        <li><a href="https://foothold.milux.co.uk/">Foothold</a></li>
-        <li><a href="https://milux.co.uk/">MilUX</a></li>
-      </ul>
+      <p class="footer-built">Built by <a href="https://milux.co.uk/">MilUX</a> using AI-assisted engineering. <a href="/about/#built">How Alexandria is built.</a></p>
+      <p class="footer-family">Also from MilUX: {family.map(([href, name], i) => <>{i > 0 && ' · '}<a href={href}>{name}</a></>)}</p>
     </footer>
   </body>
 </html>

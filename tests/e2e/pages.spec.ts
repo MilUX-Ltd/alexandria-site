@@ -13,6 +13,7 @@ const PAGES: Array<[string, string]> = [
   ['library filtered to skills', '/browse/?kind=skill'],
   ...Object.entries(sample).map(([kind, item]) => [`${kind} page`, `/item/${item.id}/`] as [string, string]),
   ['connect page', '/connect/'],
+  ['about page', '/about/'],
 ];
 
 for (const [name, path] of PAGES) {

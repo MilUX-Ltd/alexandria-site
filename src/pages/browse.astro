@@ -7,16 +7,16 @@ const { items } = lib;
 const order = (['skill', 'method', 'template', 'note', 'role'] as ItemKind[]).filter((k) => items.some((i) => i.kind === k));
 const HEAD: Record<ItemKind, string> = { skill: 'Skills', method: 'Methods', template: 'Templates', note: 'Notes', role: 'Specialist roles' };
 const SAYS: Record<ItemKind, string> = {
-  skill: 'Procedures your AI tool follows a step at a time: the engineering sequence from the intake gate to acceptance, and the packs and analyses that keep delivery flowing.',
+  skill: 'Procedures your AI assistant follows a step at a time: the engineering sequence from the intake gate to acceptance, and the packs and analyses that keep delivery flowing.',
   method: 'A procedure for one job, such as reviewing a contract or weighing research evidence.',
   template: 'A document to fill in, own and sign, such as a DPIA screening or an incident runbook.',
   note: 'What we have learned, with the reasoning and the cases behind it.',
-  role: 'A specialist your AI tool can act as, with what that person knows and how they work.',
+  role: 'A specialist your AI assistant can act as, with what that person knows and how they work.',
 };
 const groups: Array<{ kind: ItemKind; name: string; items: SiteItem[] }> = [];
 for (const k of order) for (const g of [...new Set(items.filter((i) => i.kind === k).map((i) => i.group))]) groups.push({ kind: k, name: g, items: items.filter((i) => i.kind === k && i.group === g) });
 ---
-<Base title="Library · Alexandria">
+<Base title="Library: Alexandria">
   <header class="page-hero">
     <p class="mono kicker">{order.map((k) => HEAD[k]).join(' · ')}</p>
     <h1>Library<span class="stop">.</span></h1>

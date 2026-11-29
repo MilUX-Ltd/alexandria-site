@@ -164,6 +164,8 @@ input::placeholder { color: #747b73; font-weight: 400; }
 .footer-links a:hover { box-shadow: inset 0 -2px 0 var(--signal); }
 .footer-built { color: var(--ink-2); font-size: 14.5px; font-weight: 600; }
 .footer-built a { display: inline-block; padding: 4px 0; color: var(--ink); }
+.footer-family { margin-top: 2px; color: var(--ink-2); font-size: 14.5px; font-weight: 600; }
+.footer-family a { display: inline-block; padding: 4px 0; color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -179,7 +181,11 @@ input::placeholder { color: #747b73; font-weight: 400; }
 @media (max-width: 480px) {
   .brand { gap: 8px; }
   .brand b { font-size: 18px; }
-  .site-nav ul { gap: 14px; }
+  /* four links since About joined: tighter still, so the bar fits 375 px */
+  .brand img { width: 26px; height: auto; }
+  .brand b { font-size: 17px; letter-spacing: 0; }
+  .site-nav ul { gap: 10px; }
+  .site-nav a { font-size: 14px; }
 }
 
 /* A page that opens with the map filling the window (MapExplorer.astro):
