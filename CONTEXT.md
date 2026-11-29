@@ -71,4 +71,4 @@ Bad arguments, unknown ids and unknown tools get fixed sentences that never repe
 
 - Library content: written and checked in the library repository.
 - A company directory (Tally) and a defence reference (Foothold). The site links to both.
-- Accounts, forms, cookies, analytics, and any model.
+- Accounts, forms, cookies, and any model. Analytics beyond a count of visits.

@@ -52,7 +52,7 @@ Read `CLAUDE.md` first, then `LESSONS-INDEX.md`, `CONTEXT.md` (the glossary and 
 
 ## What the site does not do
 
-No cookies, no analytics, no forms and no requests to any other host. The content security policy in `public/_headers` allows the site only its own files.
+No cookies and no forms. The only request to another host is Cloudflare Web Analytics, a count of visits that sets no cookie. The content security policy in `public/_headers` allows the site its own files and that counter.
 
 ## Licence
 

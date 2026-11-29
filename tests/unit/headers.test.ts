@@ -16,10 +16,11 @@ describe('security headers', () => {
     expect(headers.split('\n').filter((l) => /^\S/.test(l) && !l.startsWith('#'))).toEqual(['/*']);
   });
 
-  it('allow nothing from any other host and no inline script or style', () => {
+  it('allow only the visit counter from another host, and no inline script or style', () => {
     const csp = rules['Content-Security-Policy'];
     expect(csp).toContain("default-src 'none'");
-    expect(csp).toContain("script-src 'self'");
+    expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com;");
+    expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com;");
     expect(csp).toContain("style-src 'self'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("base-uri 'none'");
@@ -27,7 +28,9 @@ describe('security headers', () => {
     expect(csp).toContain("object-src 'none'");
     expect(csp).not.toContain('unsafe-inline');
     expect(csp).not.toContain('unsafe-eval');
-    expect(csp).not.toMatch(/https?:|\*/);
+    // the counter's two addresses are the only other hosts in the policy
+    expect(csp.match(/https?:\/\/[^\s;]+/g)).toEqual(['https://static.cloudflareinsights.com', 'https://cloudflareinsights.com']);
+    expect(csp).not.toContain('*');
   });
 
   it('set HSTS, framing, sniffing, referrer and permissions', () => {
