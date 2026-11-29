@@ -15,6 +15,10 @@ for (const path of ['/', '/browse/', '/connect/', '/about/']) {
     await expect(built).toHaveText('Built by MilUX using AI-assisted engineering. How Alexandria is built.');
     await expect(built.getByRole('link', { name: 'MilUX' })).toHaveAttribute('href', 'https://milux.co.uk/');
     await expect(built.getByRole('link', { name: 'How Alexandria is built.' })).toHaveAttribute('href', '/about/#built');
+    // visits are counted, and the footer says so (record 0007)
+    await expect(page.locator('footer .footer-credits')).toContainText('This site sets no cookies. Visits are counted with Cloudflare Web Analytics, which uses no cookies.');
+    await expect(page.locator('script[src="/js/cf-beacon.js"]')).toHaveCount(1);
+    await expect(page.locator('script[src*="cloudflareinsights"]')).toHaveCount(0);
     const row = page.locator('footer .footer-family');
     await expect(row).toContainText('Also from MilUX:');
     for (const [name, href] of OTHERS) await expect(row.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
