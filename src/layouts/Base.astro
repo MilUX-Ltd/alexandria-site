@@ -13,7 +13,7 @@ const nav = [['/map/', 'Map'], ['/browse/', 'Library'], ['/connect/', 'Connect']
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, 'https://alexandria.milux.co.uk').href} />
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

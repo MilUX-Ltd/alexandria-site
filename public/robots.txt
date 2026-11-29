@@ -1,3 +1,2 @@
-# The site is at a temporary address until it moves to its own domain.
 User-agent: *
-Disallow: /
+Allow: /

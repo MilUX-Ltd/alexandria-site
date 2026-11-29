@@ -40,11 +40,11 @@ describe('security headers', () => {
 });
 
 describe('Worker configuration', () => {
-  it('runs code for /mcp only, serves the 404 page for unknown paths, and binds no route or domain', () => {
+  it('runs code for /mcp only, serves the 404 page for unknown paths, and binds the one custom domain', () => {
     expect(wrangler.assets.run_worker_first).toEqual(['/mcp']);
     expect(wrangler.assets.not_found_handling).toBe('404-page');
     expect(wrangler.assets.directory).toBe('./dist');
-    expect(wrangler.routes).toBeUndefined();
+    expect(wrangler.routes).toEqual([{ pattern: 'alexandria.milux.co.uk', custom_domain: true }]);
     expect(wrangler.route).toBeUndefined();
   });
 
