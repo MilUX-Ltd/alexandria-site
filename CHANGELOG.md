@@ -3,6 +3,7 @@
 ## Unreleased (intended 0.2.0: the connector's answers gain fields)
 
 - The site moves to alexandria.milux.co.uk: the custom domain is bound, `noindex` is removed, `robots.txt` allows everything, and each page carries a canonical link. The pipeline checks the custom domain after each production deploy.
+- Pipeline, two faults found when the domain moved: a deploy that wrangler reports as only partly done now fails the job (`scripts/deploy-guard.mjs log`, and the deploy steps no longer hide wrangler's exit status behind `tee`); and the custom-domain check now waits until the domain serves the same front page as the deployment just made, and fails if it never does (`scripts/deploy-guard.mjs same`).
 - Front page: a new headline, "Work in the defence sector.", and a shorter opening.
 - The library pin moves to pick up one renamed job.
 - Build context and records: `CLAUDE.md`, `CONTEXT.md`, `LESSONS.md`, `LESSONS-INDEX.md`, `docs/adr/`, `.nvmrc` and `CODEOWNERS`.
