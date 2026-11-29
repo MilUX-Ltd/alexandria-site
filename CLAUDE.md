@@ -4,9 +4,9 @@ Alexandria is MilUX's free library on working in the defence sector with AI agen
 
 **This repository is public.** Read "What never goes in this repo" before writing anything.
 
-## Version (R-37)
+## Version
 
-Current version: **0.1.0**, live at a temporary workers.dev address since 28 November 2026 (see `docs/adr/0005-first-live-by-hand.md`). Before changing anything, state the current version and the intended bump; at close, record what was produced in `CHANGELOG.md`. Tags are annotated `vX.Y.Z` and are made by the releaser, never by an agent.
+Current version: **0.1.0**, live at https://alexandria.milux.co.uk since 29 November 2026 (see `docs/adr/0006-own-domain.md`; how it first went live is in `docs/adr/0005-first-live-by-hand.md`). Before changing anything, state the current version and the intended bump; at close, record what was produced in `CHANGELOG.md`. Tags are annotated `vX.Y.Z` and are made by the releaser, never by an agent.
 
 ## Stack
 

@@ -1,12 +1,13 @@
 // Cloudflare Workers static assets: the Astro build in ./dist, plus one Worker
 // route, /mcp, the read-only connector (worker/mcp.ts). No model, no secrets,
-// no storage. Served at the workers.dev address only: no custom domain and no
-// route is bound here.
+// no storage. Served at alexandria.milux.co.uk as a custom domain; the
+// workers.dev address stays on for pull request previews.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "alexandria-site",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
+  "routes": [{ "pattern": "alexandria.milux.co.uk", "custom_domain": true }],
   "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",

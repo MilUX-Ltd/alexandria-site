@@ -22,7 +22,8 @@ for (const [name, path] of PAGES) {
     expect(res?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-GB');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https:\/\/alexandria\.milux\.co\.uk\//);
     await expectNoSideScroll(page);
     await expectNoAxeViolations(page);
     expect(problems).toEqual([]);

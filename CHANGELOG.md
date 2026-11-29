@@ -2,6 +2,9 @@
 
 ## Unreleased (intended 0.2.0: the connector's answers gain fields)
 
+- The site moves to alexandria.milux.co.uk: the custom domain is bound, `noindex` is removed, `robots.txt` allows everything, and each page carries a canonical link. The pipeline checks the custom domain after each production deploy.
+- Front page: a new headline, "Work in the defence sector.", and a shorter opening.
+- The library pin moves to pick up one renamed job.
 - Build context and records: `CLAUDE.md`, `CONTEXT.md`, `LESSONS.md`, `LESSONS-INDEX.md`, `docs/adr/`, `.nvmrc` and `CODEOWNERS`.
 - ESLint and a type check (`lint`, `typecheck`), with what they found fixed. The site's pages read their data through a typed module; the built pages are unchanged.
 - The agent guard in `.claude/`, with its tests.

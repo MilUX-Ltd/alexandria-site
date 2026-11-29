@@ -9,3 +9,4 @@ How the Alexandria site is built, and why. Written for anyone learning the appro
 | [0003](0003-read-only-connector-full-text-no-model.md) | A read-only connector that returns full text, with no model |
 | [0004](0004-licences.md) | Site code under CC BY-NC 4.0; library content under MIT |
 | [0005](0005-first-live-by-hand.md) | The first version went live by hand, at a temporary address |
+| [0006](0006-own-domain.md) | The site moves to its own domain |

@@ -151,6 +151,16 @@ jobs:
       - name: Check headers, connector and smoke on the production URL
         if: env.CLOUDFLARE_API_TOKEN != '' && steps.deploy.outputs.production-url != ''
         run: node scripts/check-deploy.mjs "${{ steps.deploy.outputs.production-url }}"
+      - name: Check the custom domain
+        if: env.CLOUDFLARE_API_TOKEN != '' && steps.deploy.outputs.production-url != ''
+        run: |
+          # A newly bound domain can take a few minutes to answer; wait for it, then run the same check.
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://alexandria.milux.co.uk/ || true)
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          node scripts/check-deploy.mjs "https://alexandria.milux.co.uk"
       - name: Note when deploy is not configured
         if: env.CLOUDFLARE_API_TOKEN == ''
         run: |
