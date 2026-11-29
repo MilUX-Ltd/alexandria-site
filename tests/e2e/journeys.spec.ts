@@ -83,7 +83,7 @@ test('an item page says what kind it is, gives its details and links on', async 
 
 test('the connect page gives the address and the three tools', async ({ page }) => {
   await page.goto('/connect/');
-  await expect(page.locator('code.address')).toHaveText('/mcp');
+  await expect(page.locator('code.address')).toHaveText('https://alexandria.milux.co.uk/mcp');
   for (const tool of ['list_library', 'search_library', 'get_item']) await expect(page.locator('dt code', { hasText: tool })).toHaveCount(1);
 });
 
