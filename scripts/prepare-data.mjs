@@ -14,10 +14,31 @@ const KINDS = ['note', 'method', 'skill', 'role', 'template'];
 export class PrepareError extends Error {}
 const fail = (msg) => { throw new PrepareError(msg); };
 
+/**
+ * The text the connector returns for an item: the item's Markdown as the
+ * library holds it, with a leading top-level heading dropped (the title is its
+ * own field) and each citation written out as the cited item's title and id,
+ * or as a Foothold note's title. A citation the library cannot name is left as
+ * its id, which is what the item's page shows.
+ */
+export function markdownText(item, titles) {
+  const foothold = Object.fromEntries((item.external || []).map((e) => [e.id, e.title]));
+  return String(item.markdown)
+    .replace(/^\s*# [^\n]*\n/, '')
+    .replace(/\[note:([a-z]{3}-\d{4})\]/g, (_, id) => {
+      if (id === item.id) return '';
+      if (titles[id]) return `${titles[id]} [${id}]`;
+      if (foothold[id]) return `${foothold[id]} (a note in Foothold)`;
+      return id;
+    })
+    .trim();
+}
+
 /** Builds what the pages render and what the connector reads from the library's data file. */
 export function prepare(lib) {
   if (!lib || !Array.isArray(lib.items)) fail('the library data file has no items');
   const ids = new Set(lib.items.map((i) => i.id));
+  const titles = Object.fromEntries(lib.items.map((i) => [i.id, i.title || i.id]));
   const keep = (list) => (list || []).map((x) => (typeof x === 'string' ? x : x.id)).filter((id) => ids.has(id));
 
   const items = lib.items.map((i) => {
@@ -45,7 +66,9 @@ export function prepare(lib) {
       in: keep(i.in),
       related: keep(i.related),
       external: (i.external || []).map((e) => ({ title: e.title })),
-      text: typeof i.text === 'string' && i.text ? i.text : htmlToText(html),
+      // The connector's text: the library's own text field if it ever gives
+      // one, else its Markdown, else the HTML turned back into text.
+      text: typeof i.text === 'string' && i.text ? i.text : typeof i.markdown === 'string' && i.markdown.trim() ? markdownText(i, titles) : htmlToText(html),
     };
   });
 

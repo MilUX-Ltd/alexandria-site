@@ -20,7 +20,7 @@ Option 1. One server route, `/mcp`.
 | List what the library holds, by kind and subject | Run a model, reason or write answers |
 | Search titles, descriptions and the text of notes and templates by keyword | Return method, skill or role text in search or list results |
 | Fetch one item in full, by id | Return anything that is not in the library's data file |
-| Say what each item is, its version and licence, and link to its page | Store anything about the person asking |
+| Say what each item is, its version and licence, and link to its page from every list, search and fetch | Store anything about the person asking |
 
 Three controls go with full text:
 

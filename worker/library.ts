@@ -9,9 +9,10 @@ export const MAX_RESULTS = 25;
 
 export class ToolError extends Error {}
 
-const brief = (i: Item) => ({ id: i.id, kind: i.kind, subject: i.group, title: i.title, description: i.summary });
+/** One line about an item, with its page on the site: never its text. */
+const brief = (i: Item, origin: string) => ({ id: i.id, kind: i.kind, subject: i.group, title: i.title, description: i.summary, link: `${origin}/item/${i.id}/` });
 
-export function listLibrary(lib: Library, args: { kind?: string; subject?: string }) {
+export function listLibrary(lib: Library, args: { kind?: string; subject?: string }, origin: string) {
   let items = lib.items;
   if (args.kind) items = items.filter((i) => i.kind === args.kind);
   if (args.subject) {
@@ -23,12 +24,12 @@ export function listLibrary(lib: Library, args: { kind?: string; subject?: strin
     const names = [...new Set(lib.items.filter((i) => i.kind === k).map((i) => i.group))];
     if (names.length) subjects[k] = names;
   }
-  return { library_version: lib.version, count: items.length, subjects, items: items.map(brief) };
+  return { library_version: lib.version, count: items.length, subjects, items: items.map((i) => brief(i, origin)) };
 }
 
 const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1);
 
-export function searchLibrary(lib: Library, args: { query: string; kind?: string; limit?: number }) {
+export function searchLibrary(lib: Library, args: { query: string; kind?: string; limit?: number }, origin: string) {
   const terms = [...new Set(words(args.query))];
   if (!terms.length) throw new ToolError('Give at least one word to search for.');
   const limit = Math.min(args.limit ?? 10, MAX_RESULTS);
@@ -50,7 +51,7 @@ export function searchLibrary(lib: Library, args: { query: string; kind?: string
     if (all) scored.push({ item, score });
   }
   scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
-  const results = scored.slice(0, limit).map((s) => brief(s.item));
+  const results = scored.slice(0, limit).map((s) => brief(s.item, origin));
   return {
     library_version: lib.version,
     count: results.length,

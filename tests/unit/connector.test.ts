@@ -2,16 +2,18 @@
 // handling, each tool, bad input, unknown ids, origin checks, the rate-limit
 // path, the reference-material line, and that nothing outside the public
 // fields or instruction text outside get_item can reach an answer.
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { handleMcp, resetLibrary, TOOLS } from '../../worker/mcp';
 import { callTool, DATA_NOTE, FIXTURE, makeEnv, ORIGIN, post, PREPARED, rpc, type Rpc } from '../support/connector';
 
+const PKG = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string };
 const MARKUP = `<script>alert("x")</script>${'<b>zqxjv</b>'.repeat(4)}`;
 const INSTRUCTION_KINDS = ['method', 'skill', 'role'];
 /** Words that appear only in the text of the fixture's method, skill and role. */
 const INSTRUCTION_WORDS = ['quokka', 'narwhal', 'pangolin'];
 const GET_ITEM_FIELDS = ['id', 'kind', 'library_version', 'licence', 'link', 'review_by', 'reviewed', 'source', 'subject', 'text', 'title', 'version', 'what'];
-const BRIEF_FIELDS = ['description', 'id', 'kind', 'subject', 'title'];
+const BRIEF_FIELDS = ['description', 'id', 'kind', 'link', 'subject', 'title'];
 
 beforeEach(() => resetLibrary());
 
@@ -32,6 +34,7 @@ describe('protocol', () => {
     const { res, body } = await rpc('initialize', { protocolVersion: '2025-06-18' });
     const r = body.result as unknown as { serverInfo: { name: string }; capabilities: unknown; instructions: string };
     expect(r.serverInfo.name).toBe('alexandria');
+    expect((r.serverInfo as { version?: string }).version).toBe(PKG.version);
     expect(r.capabilities).toEqual({ tools: { listChanged: false } });
     expect(r.instructions).toContain('read-only');
     expect(r.instructions).toContain('Tally');
@@ -209,7 +212,10 @@ describe('list_library', () => {
     expect(data.library_version).toBe('9.9.9');
     expect(data.count).toBe(FIXTURE.items.length);
     expect(data.subjects).toEqual({ note: ['Delivery'], method: ['Contracts'], skill: ['Engineering'], role: ['Security'], template: ['Compliance'] });
-    for (const item of data.items as Array<Record<string, unknown>>) expect(Object.keys(item).sort()).toEqual(BRIEF_FIELDS);
+    for (const item of data.items as Array<Record<string, unknown>>) {
+      expect(Object.keys(item).sort()).toEqual(BRIEF_FIELDS);
+      expect(item.link).toBe(`${ORIGIN}/item/${item.id}/`);
+    }
   });
 
   it('takes no arguments at all as well as an empty object', async () => {
