@@ -15,3 +15,4 @@
 | 2026-11-28 | pnpm scripts | `pnpm fetch` is a pnpm command; the script is `fetch-library` |
 | 2026-11-28 | Library data | Two builds of one commit differ only in `built` |
 | 2026-11-28 | Phone width in CI | Measure after the web fonts load; Linux's fallback font is wider |
+| 2026-11-29 | Deploy checks | A partly failed deploy passed, and the domain check accepted the old site; compare with the deployment, never just a 200 |

@@ -90,7 +90,9 @@ jobs:
         env:
           PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
         run: |
+          set -o pipefail
           corepack pnpm@10.34.5 exec wrangler preview --name "$PREVIEW_NAME" --ignore-base-config | tee upload.log
+          node scripts/deploy-guard.mjs log upload.log
           url=$(grep -Eo 'https://[a-z0-9-]+-alexandria-site[a-z0-9.-]*\.workers\.dev' upload.log | head -1)
           if [ -z "$url" ]; then
             echo "Could not find the preview URL in the wrangler output; failing rather than skipping the deploy check." >&2
@@ -140,7 +142,9 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
         id: deploy
         run: |
+          set -o pipefail
           corepack pnpm@10.34.5 exec wrangler deploy | tee deploy.log
+          node scripts/deploy-guard.mjs log deploy.log
           url=$(grep -Eo 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
           if [ -z "$url" ]; then
             echo "Could not find the production URL in the wrangler output; failing rather than skipping the deploy check." >&2
@@ -154,12 +158,8 @@ jobs:
       - name: Check the custom domain
         if: env.CLOUDFLARE_API_TOKEN != '' && steps.deploy.outputs.production-url != ''
         run: |
-          # A newly bound domain can take a few minutes to answer; wait for it, then run the same check.
-          for i in $(seq 1 30); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' https://alexandria.milux.co.uk/ || true)
-            [ "$code" = "200" ] && break
-            sleep 10
-          done
+          # The domain answering 200 is not enough: wait until it serves the deployment just made.
+          node scripts/deploy-guard.mjs same "${{ steps.deploy.outputs.production-url }}" "https://alexandria.milux.co.uk"
           node scripts/check-deploy.mjs "https://alexandria.milux.co.uk"
       - name: Note when deploy is not configured
         if: env.CLOUDFLARE_API_TOKEN == ''
