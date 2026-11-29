@@ -9,10 +9,10 @@ interface Props { item: SiteItem }
 const { item } = Astro.props as Props;
 const byId = Object.fromEntries(lib.items.map((i) => [i.id, i]));
 const USE: Record<ItemKind, string> = {
-  note: 'A note. Read it for the reasoning; your AI tool can quote it and cite it.',
-  skill: 'A skill. Your AI tool follows it step by step when you reach this point in a build.',
-  method: 'A method. Give your AI tool the job and it follows this procedure.',
-  role: 'A role. Ask your AI tool to act as this specialist on a piece of work.',
+  note: 'A note. Read it for the reasoning; your AI assistant can quote it and cite it.',
+  skill: 'A skill. Your AI assistant follows it step by step when you reach this point in a build.',
+  method: 'A method. Give your AI assistant the job and it follows this procedure.',
+  role: 'A role. Ask your AI assistant to act as this specialist on a piece of work.',
   template: 'A template. Fill it in for your own firm; the completed document is yours.',
 };
 const pick = (ids: string[]) => ids.map((id) => byId[id]).filter(Boolean);
@@ -31,7 +31,7 @@ const html = item.html.replace(/<input\b[^>]*type="checkbox"[^>]*>/g, (tag) =>
 );
 const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
 ---
-<Base title={`${item.title} · Alexandria`} description={item.does || item.summary}>
+<Base title={`${item.title}: Alexandria`} description={item.does || item.summary}>
   <div class="item">
     <article>
       <header class="item-hero">
