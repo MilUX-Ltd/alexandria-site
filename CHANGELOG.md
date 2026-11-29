@@ -2,6 +2,7 @@
 
 ## Unreleased (intended 0.2.0: the connector's answers gain fields)
 
+- A preview image for links shared on LinkedIn, Slack and elsewhere: `public/og-image.png` (1200 x 627), with Open Graph and Twitter card tags on every page giving the page's own title, description and address.
 - The visit counter is on: the site token is set, so alexandria.milux.co.uk counts visits with Cloudflare Web Analytics and the footer says so.
 - Visits can be counted with Cloudflare Web Analytics, which sets no cookie (`docs/adr/0007-visit-counts.md`). The counter loads on alexandria.milux.co.uk only and is off until the site token is set in `src/lib/analytics.ts`. The content security policy allows its two hosts. With a token the footer reads "This site sets no cookies. Visits are counted with Cloudflare Web Analytics, which uses no cookies."; until then it still says the site counts no visits.
 - Wording brought into line with Tally, the reference for the MilUX resources: "AI assistant" where the pages said "AI tool", "no account" where the front page said "no sign-up", and browser titles as the page name, a colon and "Alexandria". The front page's line above the title is "Open library · free to use · no account" and its headline is "Use MilUX's methods for defence work." The connect page is headed "Use Alexandria in your AI assistant."
