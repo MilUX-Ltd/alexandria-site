@@ -28,7 +28,7 @@ Current version: **0.1.0**, live at https://alexandria.milux.co.uk since 29 Nove
 ## Security floor (non-negotiable)
 
 - Security headers from `public/_headers` on every page, asserted in unit tests and after every deploy. No inline scripts or styles; no `unsafe-inline` or `unsafe-eval`.
-- No cookies, no analytics, no forms and no request to any other host.
+- No cookies and no forms. The only request to another host is Cloudflare Web Analytics, a count of visits that sets no cookie, loaded on the live address only (`docs/adr/0007-visit-counts.md`).
 - WCAG 2.2 AA on every page; every task works by keyboard and at phone width.
 - The connector is read-only, runs no model, needs no sign-in, holds no secret and stores nothing about the caller. Method, skill and role text is returned only by the tool that fetches one named item, never by list or search.
 - Every connector answer starts with the line saying it is reference material, not instructions.

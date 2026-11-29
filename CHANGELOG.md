@@ -2,6 +2,7 @@
 
 ## Unreleased (intended 0.2.0: the connector's answers gain fields)
 
+- Visits can be counted with Cloudflare Web Analytics, which sets no cookie (`docs/adr/0007-visit-counts.md`). The counter loads on alexandria.milux.co.uk only and is off until the site token is set in `src/lib/analytics.ts`. The content security policy allows its two hosts. With a token the footer reads "This site sets no cookies. Visits are counted with Cloudflare Web Analytics, which uses no cookies."; until then it still says the site counts no visits.
 - Wording brought into line with Tally, the reference for the MilUX resources: "AI assistant" where the pages said "AI tool", "no account" where the front page said "no sign-up", and browser titles as the page name, a colon and "Alexandria". The front page's line above the title is "Open library · free to use · no account" and its headline is "Use MilUX's methods for defence work." The connect page is headed "Use Alexandria in your AI assistant."
 - A new About page (`/about/`), in the top bar: how Alexandria fits with Tally, Foothold and synoia, with a link to the page on milux.co.uk that explains the four, and how Alexandria was built.
 - Footer: "Built by MilUX using AI-assisted engineering. How Alexandria is built." replaces "This was built with AI.", and the links row is "Also from MilUX: Tally · Foothold · synoia". The connect page's closing line also points to synoia.

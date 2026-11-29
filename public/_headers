@@ -1,9 +1,9 @@
-# Security headers. The site loads nothing from any other host, so the policy
-# starts from nothing and allows this site only what its pages need: styles,
-# images, fonts and scripts from itself, and its own data. No inline script or
-# style. Asserted by tests/headers.test.ts; change both together.
+# Security headers. The policy starts from nothing and allows this site only
+# what its pages need: styles, images, fonts and scripts from itself, and its
+# own data. The one other host is Cloudflare Web Analytics, the visit counter
+# (record 0007): its script, and where it reports. No inline script or style. Asserted by tests/unit/headers.test.ts; change both together.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
