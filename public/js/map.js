@@ -20,7 +20,7 @@
     go.href = `/item/${id}/`;
     const last = el('p');
     last.appendChild(go);
-    panel.replaceChildren(el('p', 'mono kind', `${K[i.k]} · ${i.g}`), el('h2', '', i.t), el('p', '', i.d), last);
+    panel.replaceChildren(el('p', 'mono kind', `${K[i.k]}, ${i.g}`), el('h2', '', i.t), el('p', '', i.d), last);
   }
   function focus(id) {
     if (route) return;

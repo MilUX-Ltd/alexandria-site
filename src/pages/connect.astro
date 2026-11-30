@@ -1,19 +1,33 @@
 ---
-// How to use the library from an AI assistant: the connector's address and what it does.
+// How to use the library from an AI assistant: the connector's address, the
+// steps to add it in Claude, and what it does.
 import Base from '../layouts/Base.astro';
 import { lib } from '../lib/site';
+const URL_MCP = 'https://alexandria.milux.co.uk/mcp';
 ---
 <Base title="Use Alexandria in your AI assistant: Alexandria" description="Add the Alexandria connector to an AI assistant that supports MCP. It is read-only, needs no account and runs no model.">
   <div class="connect">
     <header class="page-hero">
-      <p class="mono kicker">Connector · read-only · no account</p>
       <h1>Use Alexandria in your AI assistant<span class="stop">.</span></h1>
+      <p class="plain">It is read-only and needs no account.</p>
       <p class="lede">Alexandria has a connector for AI assistants that support the Model Context Protocol (MCP). Your assistant can list the library, search it and fetch one item at a time.</p>
     </header>
     <h2>The address</h2>
     <p>Add a custom connector in your AI assistant and give it this address:</p>
-    <p><code class="address">https://alexandria.milux.co.uk/mcp</code></p>
+    <p><code class="address">{URL_MCP}</code></p>
     <p>It needs no sign-in and no key.</p>
+    <section aria-labelledby="claude-heading">
+      <h2 id="claude-heading">Add it in Claude</h2>
+      <ol class="steps">
+        <li>In Claude on the web or the desktop app, open <strong>Customize</strong>, then <strong>Connectors</strong>.</li>
+        <li>Choose <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+        <li>Paste <code>{URL_MCP}</code> and choose <strong>Continue</strong>.</li>
+        <li>For <strong>Authentication</strong>, choose <strong>No sign in</strong>, then choose <strong>Add</strong>.</li>
+        <li>In a chat, choose <strong>+</strong>, then <strong>Connectors</strong>, and turn Alexandria on. Then ask your question.</li>
+      </ol>
+      <p>For example:</p>
+      <p class="sample">Find the contract review procedure in Alexandria and use it on the contract I have attached.</p>
+    </section>
     <h2>What it does</h2>
     <dl>
       <dt><code>list_library</code></dt>

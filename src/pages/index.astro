@@ -1,28 +1,46 @@
 ---
 // The front page, in the same order as Foothold's: what it gives you, the
-// facts, the map beside it, then the jobs step by step.
+// facts, the map beside it, then an example, what the library holds, and the
+// jobs step by step.
 import Base from '../layouts/Base.astro';
 import LibraryMap from '../components/LibraryMap.astro';
 import Kind from '../components/Kind.astro';
-import { lib, type Kind as ItemKind } from '../lib/site';
+import { KIND_HEAD, KIND_SAYS, lib, type Kind as ItemKind } from '../lib/site';
 const { items, counts, routes } = lib;
 const byId = Object.fromEntries(items.map((i) => [i.id, i]));
 const FACTS: Array<[string, number]> = [['Notes', counts.note], ['Skills', counts.skill], ['Methods', counts.method], ['Templates', counts.template], ['Roles', counts.role], ['Jobs', routes.length]];
+// The worked example links to its job and its procedure when both are in the data.
+const contractJob = routes.find((r) => r.name === 'A contract lands');
+const contractReview = items.find((i) => i.title === 'The contract review method');
+const SHOWN: ItemKind[] = ['note', 'skill', 'method', 'template', 'role'];
 const VERB: Record<ItemKind, string> = { note: 'Read the note', skill: 'Run the skill', method: 'Run the method', role: 'Ask the role', template: 'Fill in the template' };
 ---
 <Base title="Alexandria: the MilUX library" stage>
   <div class="landing">
     <div>
-      <p class="mono kicker">Open library · free to use · no account</p>
       <h1 class="display">Use MilUX's methods for defence work<span class="stop">.</span></h1>
-      <p class="lede">MilUX's notes, methods, skills, roles and templates for doing defence work with AI agents. Read them here, or connect your AI assistant and use them on your own work.</p>
-      <p class="actions"><a class="btn btn-primary btn-lg" href="/map/">Explore the map</a> <a class="btn btn-secondary btn-lg" href="/browse/">Browse the library</a></p>
+      <p class="free">It is free to use and needs no account.</p>
+      <p class="lede">Alexandria is where we publish how we do our own work: what we have learned, the procedures we follow and the templates we use. It is free, and you can read it like any library.</p>
+      <p class="lede">It is also written for AI assistants. An assistant is like an intern. It does a better job with a written procedure than without one. Connect yours to Alexandria and it can follow ours.</p>
+      <p class="actions"><a class="btn btn-primary btn-lg" href="/map/">Explore the map</a> <a class="btn btn-secondary btn-lg" href="/browse/">Browse the library</a> <a class="btn btn-secondary btn-lg" href="/connect/">Connect your AI assistant</a></p>
       <dl class="facts">
         {FACTS.filter(([, n]) => n > 0).map(([label, n]) => <div><dt class="mono">{label}</dt><dd>{n}</dd></div>)}
       </dl>
     </div>
     <LibraryMap />
   </div>
+
+  <section class="page-section intro-section" aria-labelledby="example-heading">
+    <h2 id="example-heading">An example</h2>
+    <p>A contract arrives and you have to decide whether to sign it. Open the job called "{contractJob ? <a href={`/map/?job=${contractJob.id}`}>A contract lands</a> : 'A contract lands'}". Its first step is our {contractReview ? <a href={`/item/${contractReview.id}/`}>contract review procedure</a> : 'contract review procedure'}. Give your AI assistant the procedure and the contract. It goes through the contract clause by clause and lists the points to raise before you sign. You read the result and you decide.</p>
+  </section>
+
+  <section class="page-section intro-section" aria-labelledby="kinds-heading">
+    <h2 id="kinds-heading">What is in the library</h2>
+    <dl class="kinds">
+      {SHOWN.filter((k) => counts[k] > 0).map((k) => <div><dt>{KIND_HEAD[k]}</dt><dd>{KIND_SAYS[k]}</dd></div>)}
+    </dl>
+  </section>
 
   {routes.length > 0 && (
   <section class="page-section" aria-labelledby="jobs-heading">
@@ -37,7 +55,7 @@ const VERB: Record<ItemKind, string> = { note: 'Read the note', skill: 'Run the 
               <li class="route-step">
                 <div>
                   <Kind kind={byId[id].kind} text={VERB[byId[id].kind]} />
-                  <a class:list={['route-skill', { 'route-note': byId[id].kind === 'note' }]} href={`/item/${id}/`}>{['note', 'method'].includes(byId[id].kind) ? byId[id].title.replace(/^The /, '').replace(/ method$/, '').replace(/^./, (c) => c.toUpperCase()) : id}</a>
+                  <a class:list={['route-skill', { 'route-note': byId[id].kind === 'note' }]} href={`/item/${id}/`}>{byId[id].title}</a>
                   <p class="route-does">{byId[id].does}</p>
                 </div>
               </li>

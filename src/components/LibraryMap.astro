@@ -17,7 +17,7 @@ let y = 54;
 const noteGroups = [...new Set(items.filter((i) => i.kind === 'note').map((i) => i.group))];
 for (const g of noteGroups) {
   const list = items.filter((i) => i.kind === 'note' && i.group === g);
-  heads.push({ x: 28, y, text: `${g} · ${list.length}`, cls: 'grp-h' });
+  heads.push({ x: 28, y, text: `${g} (${list.length})`, cls: 'grp-h' });
   list.forEach((it, n) => { pos[it.id] = { x: 36 + (n % 11) * 27, y: y + 20 + Math.floor(n / 11) * 25 }; });
   y += 20 + Math.ceil(list.length / 11) * 25 + 22;
 }
@@ -45,7 +45,7 @@ y = 54;
 const roleGroups = [...new Set(items.filter((i) => i.kind === 'role').map((i) => i.group))];
 for (const g of roleGroups) {
   const list = items.filter((i) => i.kind === 'role' && i.group === g);
-  heads.push({ x: RX - 8, y, text: `${g} · ${list.length}`, cls: 'grp-h' });
+  heads.push({ x: RX - 8, y, text: `${g} (${list.length})`, cls: 'grp-h' });
   list.forEach((it, n) => { pos[it.id] = { x: RX + (n % 12) * 26, y: y + 20 + Math.floor(n / 12) * 25 }; });
   y += 20 + Math.ceil(list.length / 12) * 25 + 18;
 }

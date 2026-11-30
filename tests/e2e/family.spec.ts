@@ -12,7 +12,7 @@ for (const path of ['/', '/browse/', '/connect/', '/about/']) {
   test(`the footer on ${path} says who built it and links to the other three resources`, async ({ page }) => {
     await page.goto(path);
     const built = page.locator('footer .footer-built');
-    await expect(built).toHaveText('Built by MilUX using AI-assisted engineering. How Alexandria is built.');
+    await expect(built).toHaveText('Built by MilUX, founded by Matt Odell, using AI-assisted engineering. How Alexandria is built.');
     await expect(built.getByRole('link', { name: 'MilUX' })).toHaveAttribute('href', 'https://milux.co.uk/');
     await expect(built.getByRole('link', { name: 'How Alexandria is built.' })).toHaveAttribute('href', '/about/#built');
     // visits are counted, and the footer says so (record 0007)
@@ -40,7 +40,7 @@ test('About is in the top bar and says how Alexandria fits with the other resour
 
 test('the front page and the connect page use the shared terms', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.kicker').first()).toHaveText('Open library · free to use · no account');
+  await expect(page.locator('h1 + p')).toHaveText('It is free to use and needs no account.');
   await expect(page.locator('main')).not.toContainText('AI tool');
   await page.goto('/connect/');
   await expect(page).toHaveTitle('Use Alexandria in your AI assistant: Alexandria');
