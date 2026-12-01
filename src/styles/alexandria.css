@@ -81,6 +81,7 @@
 a.x:hover { background: var(--white); box-shadow: inset 0 -4px 0 var(--signal); }
 .x-ext { box-shadow: none; border-bottom: 1.5px dashed var(--ink-3); color: var(--ink-2); font-weight: 600; }
 .x small { font: 500 10px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay); }
+.byline { margin: 6px 0 0; font-weight: 600; color: var(--ink-2); }
 .source { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); overflow-wrap: anywhere; }
 .rail { display: flex; flex-direction: column; gap: 22px; position: sticky; top: 16px; }
 @media (max-width: 1000px) { .rail { position: static; } }

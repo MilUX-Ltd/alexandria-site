@@ -14,6 +14,7 @@ export interface Item {
   title: string;
   summary: string;
   source: string;
+  author?: string;
   version: string;
   reviewed: string;
   reviewBy: string;

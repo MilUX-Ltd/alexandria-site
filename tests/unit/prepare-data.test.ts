@@ -5,8 +5,8 @@ import { prepare, PrepareError } from '../../scripts/prepare-data.mjs';
 import { FIXTURE } from '../support/connector';
 
 const clone = () => JSON.parse(JSON.stringify(FIXTURE));
-const SITE_ITEM = ['does', 'external', 'group', 'html', 'id', 'in', 'kind', 'licence', 'out', 'related', 'reviewBy', 'reviewed', 'source', 'summary', 'timeSensitive', 'title', 'version', 'words'];
-const CONNECTOR_ITEM = ['group', 'id', 'kind', 'licence', 'reviewBy', 'reviewed', 'source', 'summary', 'text', 'title', 'version'];
+const SITE_ITEM = ['author', 'does', 'external', 'group', 'html', 'id', 'in', 'kind', 'licence', 'out', 'related', 'reviewBy', 'reviewed', 'source', 'summary', 'timeSensitive', 'title', 'version', 'words'];
+const CONNECTOR_ITEM = ['author', 'group', 'id', 'kind', 'licence', 'reviewBy', 'reviewed', 'source', 'summary', 'text', 'title', 'version'];
 
 describe('prepare-data', () => {
   it('keeps only the named fields, at every level', () => {
@@ -18,6 +18,15 @@ describe('prepare-data', () => {
     for (const i of site.items) for (const e of i.external) expect(Object.keys(e)).toEqual(['title']);
     const all = JSON.stringify({ site, connector });
     for (const term of ['reviewQueue', 'reviewNotes', 'Internal reviewer comment', 'verdict', 'notes/fix-0001.md']) expect(all).not.toContain(term);
+  });
+
+  it('carries the author to the pages and the connector, and leaves it empty when there is none', () => {
+    const lib = clone();
+    lib.items[0].author = 'Matt Odell';
+    const { site, connector } = prepare(lib);
+    expect(site.items.find((i: { id: string }) => i.id === lib.items[0].id).author).toBe('Matt Odell');
+    expect(connector.items.find((i: { id: string }) => i.id === lib.items[0].id).author).toBe('Matt Odell');
+    expect(site.items.filter((i: { author: string }) => i.author === '').length).toBe(site.items.length - 1);
   });
 
   it('keeps no text on the pages and no HTML in the connector', () => {
