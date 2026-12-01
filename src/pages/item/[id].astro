@@ -3,7 +3,7 @@
 // links to it.
 import Base from '../../layouts/Base.astro';
 import Kind from '../../components/Kind.astro';
-import { lib, type Kind as ItemKind, type SiteItem } from '../../lib/site';
+import { KIND_NAME, lib, type Kind as ItemKind, type SiteItem } from '../../lib/site';
 export function getStaticPaths() { return lib.items.map((item) => ({ params: { id: item.id }, props: { item } })); }
 interface Props { item: SiteItem }
 const { item } = Astro.props as Props;
@@ -35,7 +35,7 @@ const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
   <div class="item">
     <article>
       <header class="item-hero">
-        <p class="mono kicker">{item.kind} · {item.group}</p>
+        <p class="mono item-kind">{KIND_NAME[item.kind]}, {item.group}</p>
         <h1>{item.title}</h1>
         <p class="lede">{USE[item.kind]}</p>
       </header>
@@ -57,7 +57,7 @@ const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
         </dl>
         {item.timeSensitive && <p class="about-flag">It states facts that change. Check them against the current source.</p>}
         {overdue && <p class="about-flag">Past its review date. Check before relying on it.</p>}
-        <p class="mono item-id">{item.id} · {item.words.toLocaleString('en-GB')} words</p>
+        <p class="mono item-id">{item.id} ({item.words.toLocaleString('en-GB')} words)</p>
       </section>
       {jobs.length > 0 && (
         <section class="card">
@@ -67,11 +67,11 @@ const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
       )}
       <section class="card">
         <div class="card-head"><h2>Links to <span class="mono">{out.length}</span></h2></div>
-        {out.length ? <ul class="links">{out.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${n.kind} · ${n.group}`} /></a></li>)}</ul> : <p class="card-pad none">None.</p>}
+        {out.length ? <ul class="links">{out.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${KIND_NAME[n.kind]}, ${n.group}`} /></a></li>)}</ul> : <p class="card-pad none">None.</p>}
       </section>
       <section class="card">
         <div class="card-head"><h2>Linked from <span class="mono">{inn.length}</span></h2></div>
-        {inn.length ? <ul class="links">{inn.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${n.kind} · ${n.group}`} /></a></li>)}</ul> : <p class="card-pad none">None.</p>}
+        {inn.length ? <ul class="links">{inn.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${KIND_NAME[n.kind]}, ${n.group}`} /></a></li>)}</ul> : <p class="card-pad none">None.</p>}
       </section>
       {item.external.length > 0 && (
         <section class="card">
@@ -82,7 +82,7 @@ const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
       {related.length > 0 && (
         <section class="card">
           <div class="card-head"><h2>Related</h2></div>
-          <ul class="links">{related.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${n.kind} · ${n.group}`} /></a></li>)}</ul>
+          <ul class="links">{related.map((n) => <li><a href={`/item/${n.id}/`}><b>{n.title}</b><Kind kind={n.kind} text={`${KIND_NAME[n.kind]}, ${n.group}`} /></a></li>)}</ul>
         </section>
       )}
     </aside>

@@ -2,6 +2,15 @@
 
 ## Unreleased (intended 0.2.0: the connector's answers gain fields)
 
+Current version 0.1.0. The change below is a preview for the owner's review; if accepted it is part of the intended 0.2.0 (a minor bump: page wording and look change, addresses and the connector do not).
+
+- Front page opening: the line above the headline is gone; under the headline a plain sentence says "It is free to use and needs no account.", the opening is two paragraphs on what Alexandria is and how an AI assistant uses it, and a third button, "Connect your AI assistant", goes to `/connect/`. New sections before the jobs: "An example" (a contract arriving, linked to the job "A contract lands" and the contract review method) and "What is in the library", which defines the five kinds in the same words as the library page (now shared in `src/lib/site.ts`).
+- Front page job steps show each item's full title: notes and methods no longer lose a leading "The", and skills and roles show their title instead of their id.
+- Connect page: the line above the heading becomes the sentence "It is read-only and needs no account."; new section "Add it in Claude" with the five steps for adding a custom connector, and a sample request.
+- Who made it: the footer reads "Built by MilUX, founded by Matt Odell, using AI-assisted engineering.", with Matt Odell linked to the MilUX about page. The About page says MilUX is a small design and delivery consultancy for defence and security, and what each of Tally, Foothold and Alexandria helps you do.
+- Plainer labels: the mono label style is no longer set in capitals (12 px, less letter spacing), the map's headings are in sentence case, the line above each page heading is gone from every page (an item page keeps its kind and subject as a plain label), and no " · " separator is rendered: commas, brackets or "and" instead (footer, library list, item pages, the map and its panel).
+- Tests: acceptance tests for all of the above in `tests/acceptance/`; two browser tests updated for the new footer sentence, the front page's opening sentence and the item page's label.
+
 - A preview image for links shared on LinkedIn, Slack and elsewhere: `public/og-image.png` (1200 x 627), with Open Graph and Twitter card tags on every page giving the page's own title, description and address.
 - The visit counter is on: the site token is set, so alexandria.milux.co.uk counts visits with Cloudflare Web Analytics and the footer says so.
 - Visits can be counted with Cloudflare Web Analytics, which sets no cookie (`docs/adr/0007-visit-counts.md`). The counter loads on alexandria.milux.co.uk only and is off until the site token is set in `src/lib/analytics.ts`. The content security policy allows its two hosts. With a token the footer reads "This site sets no cookies. Visits are counted with Cloudflare Web Analytics, which uses no cookies."; until then it still says the site counts no visits.

@@ -2,23 +2,16 @@
 // The whole library as a list, grouped by kind and subject, with a search box.
 import Base from '../layouts/Base.astro';
 import Kind from '../components/Kind.astro';
-import { lib, type Kind as ItemKind, type SiteItem } from '../lib/site';
+import { KIND_HEAD, KIND_SAYS, lib, type Kind as ItemKind, type SiteItem } from '../lib/site';
 const { items } = lib;
 const order = (['skill', 'method', 'template', 'note', 'role'] as ItemKind[]).filter((k) => items.some((i) => i.kind === k));
-const HEAD: Record<ItemKind, string> = { skill: 'Skills', method: 'Methods', template: 'Templates', note: 'Notes', role: 'Specialist roles' };
-const SAYS: Record<ItemKind, string> = {
-  skill: 'Procedures your AI assistant follows a step at a time: the engineering sequence from the intake gate to acceptance, and the packs and analyses that keep delivery flowing.',
-  method: 'A procedure for one job, such as reviewing a contract or weighing research evidence.',
-  template: 'A document to fill in, own and sign, such as a DPIA screening or an incident runbook.',
-  note: 'What we have learned, with the reasoning and the cases behind it.',
-  role: 'A specialist your AI assistant can act as, with what that person knows and how they work.',
-};
+const HEAD = KIND_HEAD;
+const SAYS = KIND_SAYS;
 const groups: Array<{ kind: ItemKind; name: string; items: SiteItem[] }> = [];
 for (const k of order) for (const g of [...new Set(items.filter((i) => i.kind === k).map((i) => i.group))]) groups.push({ kind: k, name: g, items: items.filter((i) => i.kind === k && i.group === g) });
 ---
 <Base title="Library: Alexandria">
   <header class="page-hero">
-    <p class="mono kicker">{order.map((k) => HEAD[k]).join(' · ')}</p>
     <h1>Library<span class="stop">.</span></h1>
     <p class="lede">{items.length} items. Search by word, or read down the list.</p>
   </header>
@@ -33,7 +26,7 @@ for (const k of order) for (const g of [...new Set(items.filter((i) => i.kind ==
       <div class="lib-group"><h2>{HEAD[k]}</h2><p>{SAYS[k]}</p></div>
       {groups.filter((g) => g.kind === k).map((g) => (
         <div class="lib-sub">
-          <p class="mono lib-sub-h">{g.name} · <span class="n">{g.items.length}</span></p>
+          <p class="mono lib-sub-h">{g.name} (<span class="n">{g.items.length}</span>)</p>
           <ul class="card rows">
             {g.items.map((i) => (
               <li data-kind={i.kind} data-text={`${i.title} ${i.summary} ${i.id}`.toLowerCase()}>

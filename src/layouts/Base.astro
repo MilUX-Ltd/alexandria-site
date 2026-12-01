@@ -56,8 +56,8 @@ const family = [['https://tally.milux.co.uk/', 'Tally'], ['https://foothold.milu
           ? <p>This site sets no cookies. Visits are counted with Cloudflare Web Analytics, which uses no cookies.</p>
           : <p>This site sets no cookies and counts no visits.</p>}
       </div>
-      <p class="footer-built">Built by <a href="https://milux.co.uk/">MilUX</a> using AI-assisted engineering. <a href="/about/#built">How Alexandria is built.</a></p>
-      <p class="footer-family">Also from MilUX: {family.map(([href, name], i) => <>{i > 0 && ' · '}<a href={href}>{name}</a></>)}</p>
+      <p class="footer-built">Built by <a href="https://milux.co.uk/">MilUX</a>, founded by <a href="https://milux.co.uk/about/">Matt Odell</a>, using AI-assisted engineering. <a href="/about/#built">How Alexandria is built.</a></p>
+      <p class="footer-family">Also from MilUX: {family.map(([href, name], i) => <>{i > 0 && (i === family.length - 1 ? ' and ' : ', ')}<a href={href}>{name}</a></>)}.</p>
     </footer>
   </body>
 </html>

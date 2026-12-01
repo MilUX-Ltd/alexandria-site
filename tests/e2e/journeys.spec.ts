@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 import { expectNoAxeViolations, sample, site } from '../support/pages';
 
 const total = site.items.length;
+const KIND_NAME: Record<string, string> = { note: 'Note', method: 'Method', skill: 'Skill', role: 'Role', template: 'Template' };
 
 test('the library search narrows the list as you type and says how many are shown', async ({ page }) => {
   await page.goto('/browse/');
@@ -74,7 +75,7 @@ test('an item page says what kind it is, gives its details and links on', async 
   for (const item of Object.values(sample)) {
     await page.goto(`/item/${item.id}/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(item.title);
-    await expect(page.locator('.item-hero .kicker')).toHaveText(`${item.kind} · ${item.group}`);
+    await expect(page.locator('.item-hero .item-kind')).toHaveText(`${KIND_NAME[item.kind]}, ${item.group}`);
     const about = page.getByRole('complementary', { name: 'About this item and its links' });
     await expect(about.getByRole('heading', { name: 'About this item' })).toBeVisible();
     for (const label of ['Version', 'Licence', 'Reviewed', 'Review by']) await expect(about.locator('dt', { hasText: label })).toHaveCount(1);
