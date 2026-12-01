@@ -44,7 +44,7 @@ test.describe('the home page opening', () => {
     expect(h2s.indexOf('An example')).toBeGreaterThanOrEqual(0);
     expect(h2s.indexOf('An example')).toBeLessThan(h2s.indexOf('Jobs, step by step'));
     const example = page.locator('section', { has: page.getByRole('heading', { level: 2, name: 'An example' }) });
-    await expect(example.locator('p')).toHaveText('A contract arrives and you have to decide whether to sign it. Open the job called "A contract lands". Its first step is our contract review procedure. Give your AI assistant the procedure and the contract. It goes through the contract clause by clause and lists the points to raise before you sign. You read the result and you decide.');
+    await expect(example.locator('p')).toHaveText('A contract arrives and you have to decide whether to sign it. Open the job called "A contract lands". One of its steps is our contract review procedure. Give your AI assistant the procedure and the contract. It goes through the contract clause by clause and lists the points to raise before you sign. You read the result and you decide.');
     await expect(example.getByRole('link', { name: 'A contract lands', exact: true })).toHaveAttribute('href', `/map/?job=${contractJob!.id}`);
     await expect(example.getByRole('link', { name: 'contract review procedure', exact: true })).toHaveAttribute('href', `/item/${contractReview!.id}/`);
   });

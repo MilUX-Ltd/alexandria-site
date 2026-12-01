@@ -32,7 +32,7 @@ const VERB: Record<ItemKind, string> = { note: 'Read the note', skill: 'Run the 
 
   <section class="page-section intro-section" aria-labelledby="example-heading">
     <h2 id="example-heading">An example</h2>
-    <p>A contract arrives and you have to decide whether to sign it. Open the job called "{contractJob ? <a href={`/map/?job=${contractJob.id}`}>A contract lands</a> : 'A contract lands'}". Its first step is our {contractReview ? <a href={`/item/${contractReview.id}/`}>contract review procedure</a> : 'contract review procedure'}. Give your AI assistant the procedure and the contract. It goes through the contract clause by clause and lists the points to raise before you sign. You read the result and you decide.</p>
+    <p>A contract arrives and you have to decide whether to sign it. Open the job called "{contractJob ? <a href={`/map/?job=${contractJob.id}`}>A contract lands</a> : 'A contract lands'}". One of its steps is our {contractReview ? <a href={`/item/${contractReview.id}/`}>contract review procedure</a> : 'contract review procedure'}. Give your AI assistant the procedure and the contract. It goes through the contract clause by clause and lists the points to raise before you sign. You read the result and you decide.</p>
   </section>
 
   <section class="page-section intro-section" aria-labelledby="kinds-heading">
