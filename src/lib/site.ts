@@ -14,6 +14,7 @@ export interface SiteItem {
   summary: string;
   does: string;
   source: string;
+  author: string;
   version: string;
   reviewed: string;
   reviewBy: string;

@@ -81,6 +81,7 @@ export function getItem(lib: Library, args: { id: string }, origin: string) {
     reviewed: item.reviewed,
     review_by: item.reviewBy,
     source: item.source,
+    ...(item.author ? { author: item.author } : {}),
     link: `${origin}/item/${item.id}/`,
     text: item.text,
   };

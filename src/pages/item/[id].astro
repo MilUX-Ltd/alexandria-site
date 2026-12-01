@@ -37,6 +37,7 @@ const overdue = item.reviewBy && new Date(item.reviewBy) < new Date(lib.built);
       <header class="item-hero">
         <p class="mono item-kind">{KIND_NAME[item.kind]}, {item.group}</p>
         <h1>{item.title}</h1>
+        {item.author && <p class="byline">By {item.author}</p>}
         <p class="lede">{USE[item.kind]}</p>
       </header>
       <div class="prose" set:html={html} />

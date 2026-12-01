@@ -55,6 +55,7 @@ export function prepare(lib) {
       summary: i.summary || '',
       does: i.does || i.summary || '',
       source: i.source || '',
+      author: i.author || '',
       version: String(i.version ?? ''),
       reviewed: i.reviewed || '',
       reviewBy: i.reviewBy || '',
@@ -82,7 +83,7 @@ export function prepare(lib) {
   const site = { ...meta, counts, routes, skillOrder: (lib.skillOrder || []).filter((s) => ids.has(s)), edges, items: items.map(({ text: _text, ...page }) => page) };
   const connector = {
     ...meta,
-    items: items.map((i) => ({ id: i.id, kind: i.kind, group: i.group, title: i.title, summary: i.does || i.summary, source: i.source, version: i.version, reviewed: i.reviewed, reviewBy: i.reviewBy, licence: i.licence, text: i.text })),
+    items: items.map((i) => ({ id: i.id, kind: i.kind, group: i.group, title: i.title, summary: i.does || i.summary, source: i.source, author: i.author, version: i.version, reviewed: i.reviewed, reviewBy: i.reviewBy, licence: i.licence, text: i.text })),
   };
   const summary = `${items.length} items (${KINDS.map((k) => `${counts[k]} ${k}`).join(', ')}), ${routes.length} jobs`;
   return { site, connector, summary };

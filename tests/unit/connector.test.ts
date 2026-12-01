@@ -396,3 +396,14 @@ describe('data loading', () => {
     expect((await callTool('list_library', {}, env)).data.count).toBe(FIXTURE.items.length);
   });
 });
+
+describe('author', () => {
+  it('get_item carries an author only when the item has one', async () => {
+    const lib = JSON.parse(JSON.stringify(PREPARED.connector));
+    lib.items[0].author = 'Matt Odell';
+    const withAuthor = await callTool('get_item', { id: lib.items[0].id }, makeEnv({}, lib).env);
+    expect(withAuthor.data.author).toBe('Matt Odell');
+    const without = await callTool('get_item', { id: lib.items[1].id }, makeEnv({}, lib).env);
+    expect('author' in without.data).toBe(false);
+  });
+});
