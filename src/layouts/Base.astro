@@ -5,7 +5,7 @@ import '../styles/base.css';
 import '../styles/alexandria.css';
 import { beaconConfig } from '../lib/analytics';
 interface Props { title: string; description?: string; stage?: boolean; wide?: boolean }
-const { title, description = "MilUX's library of notes, methods, skills, templates and specialist roles for working in defence with AI agents. Free to read and to use with your AI assistant.", stage = false, wide = false } = Astro.props;
+const { title, description = "Alexandria is where MilUX publishes how it does its own work: what it has learned, the procedures it follows and the templates it uses. It is free to read and to use with your AI assistant.", stage = false, wide = false } = Astro.props;
 const here = Astro.url.pathname;
 // The visit counter, once its token is set (src/lib/analytics.ts).
 const beacon = beaconConfig();
