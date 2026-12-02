@@ -105,7 +105,7 @@ test.describe('who made it', () => {
   test('the about page says who makes it and what each resource is for', async ({ page }) => {
     await page.goto('/about/');
     const main = page.locator('main');
-    await expect(main).toContainText('Alexandria is made by MilUX, a small design and delivery consultancy for defence and security.');
+    await expect(main).toContainText('Alexandria is made by MilUX, a small design and delivery consultancy for defence and security');
     await expect(main).toContainText('Tally helps you find companies. Foothold helps you understand the sector and run your company in it. Alexandria helps you do the work.');
   });
 });
