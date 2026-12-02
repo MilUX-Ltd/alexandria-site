@@ -4,6 +4,8 @@
 
 Current version 0.1.0. The change below is a preview for the owner's review; if accepted it is part of the intended 0.2.0 (a minor bump: page wording and look change, addresses and the connector do not).
 
+- About has a new section, "About MilUX and Matt Odell", just before how Alexandria fits with our other resources: who makes Alexandria and who Matt is, in his own words, with his photo, a "Book an intro call" button to his Calendly and a small LinkedIn button. "How it was built" no longer repeats who makes Alexandria. Wording approved by Matt, 2 December 2026. Tests: `tests/acceptance/about-milux-and-matt.spec.ts`, and the existing About tests that quoted the old sentence or listed the headings are updated to match.
+
 - Front page opening: the line above the headline is gone; under the headline a plain sentence says "It is free to use and needs no account.", the opening is two paragraphs on what Alexandria is and how an AI assistant uses it, and a third button, "Connect your AI assistant", goes to `/connect/`. New sections before the jobs: "An example" (a contract arriving, linked to the job "A contract lands" and the contract review method) and "What is in the library", which defines the five kinds in the same words as the library page (now shared in `src/lib/site.ts`).
 - Front page job steps show each item's full title: notes and methods no longer lose a leading "The", and skills and roles show their title instead of their id.
 - Connect page: the line above the heading becomes the sentence "It is read-only and needs no account."; new section "Add it in Claude" with the five steps for adding a custom connector, and a sample request.

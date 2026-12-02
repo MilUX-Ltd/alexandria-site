@@ -2,6 +2,7 @@
 // About Alexandria: how it fits with the other MilUX resources, and how it
 // was built. Static, no script.
 import Base from '../layouts/Base.astro';
+import AboutMilux from '../components/AboutMilux.astro';
 ---
 <Base title="About: Alexandria" description="How Alexandria fits with Tally, Foothold and synoia, and how it was built.">
   <div class="connect">
@@ -9,6 +10,9 @@ import Base from '../layouts/Base.astro';
       <h1>About Alexandria<span class="stop">.</span></h1>
       <p class="lede">Alexandria is where we publish how we do our own work: what we have learned, the procedures we follow and the templates we use.</p>
     </header>
+    <AboutMilux>
+      <p>Alexandria is where we publish the methods, procedures and templates we use in our own work, so you can see how we work and make up your own mind about whether we are the right people to talk to. If you get in touch, it is me you will speak to, and there is more about me and about MilUX on <a href="https://milux.co.uk/about/">our About page</a>.</p>
+    </AboutMilux>
     <h2 id="fits">How Alexandria fits with our other resources</h2>
     <p>Alexandria is one of four resources from MilUX. Each does one job.</p>
     <ul>
@@ -19,6 +23,6 @@ import Base from '../layouts/Base.astro';
     </ul>
     <p>Each one works without the others. Tally, Foothold and Alexandria are free to use; synoia is a paid product. Tally helps you find companies. Foothold helps you understand the sector and run your company in it. Alexandria helps you do the work. <a href="https://milux.co.uk/resources/">See how they fit together.</a></p>
     <h2 id="built">How it was built</h2>
-    <p>Alexandria is made by MilUX, a small design and delivery consultancy for defence and security. Alexandria was built by <a href="https://milux.co.uk/">MilUX</a>. It was built with AI, using our agentic engineering method: decisions recorded, and every change through automated checks and human review. If you would like to know more, please <a href="https://milux.co.uk/contact/">get in touch</a>.</p>
+    <p>Alexandria was built with AI, using our agentic engineering method: decisions recorded, and every change through automated checks and human review. If you would like to know more, please <a href="https://milux.co.uk/contact/">get in touch</a>.</p>
   </div>
 </Base>
