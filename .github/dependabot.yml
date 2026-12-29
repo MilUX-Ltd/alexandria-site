@@ -1,11 +1,22 @@
 version: 2
+
+# Routine updates arrive as one combined pull request a month. Security updates are
+# separate: they are raised as soon as an advisory has a fix, whatever the schedule.
+multi-ecosystem-groups:
+  monthly-updates:
+    schedule:
+      interval: monthly
+
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+    patterns: ["*"]
+    multi-ecosystem-group: monthly-updates
+    # TypeScript 7 is a move to make on purpose, not inside the monthly pull request.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: monthly-updates
